@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdSales Intel — Media Industry Intelligence Platform</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06080f;--bg2:#090d1c;--bg3:#0d1228;--bg4:#111830;
+  --bdr:#18224a;--bdr2:#1f2d5e;
+  --acc:#4f8ef7;--acc2:#1a3a7a;--accg:rgba(79,142,247,.13);
+  --amb:#f5a623;--ambg:rgba(245,166,35,.12);
+  --grn:#22c98e;--grnG:rgba(34,201,142,.12);
+  --red:#f05252;--redG:rgba(240,82,82,.12);
+  --pur:#9f7aea;--purG:rgba(159,122,234,.12);
+  --cyn:#0fcfdf;--cynG:rgba(15,207,223,.12);
+  --pink:#f472b6;--pinkG:rgba(244,114,182,.12);
+  --t1:#eef2ff;--t2:#9eaad6;--t3:#4a5580;--t4:#252f56;
+  --sw:268px;
+}
+html{font-size:14px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+     background:var(--bg);color:var(--t1);min-height:100vh;overflow:hidden}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:4px}
+
+/* ── LAYOUT ── */
+#app{display:flex;height:100vh;overflow:hidden}
+#sidebar{width:var(--sw);min-width:var(--sw);background:var(--bg2);border-right:1px solid var(--bdr);display:flex;flex-direction:column;overflow:hidden}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+
+/* ── SIDEBAR ── */
+.s-top{padding:15px 14px;border-bottom:1px solid var(--bdr);flex-shrink:0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-box{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#f5a623,#f05252);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;flex-shrink:0}
+.logo-text{font-size:13px;font-weight:700}
+.logo-sub{font-size:9px;color:var(--t3);margin-top:1px;text-transform:uppercase;letter-spacing:.5px}
+
+.s-search{padding:10px 11px 6px;flex-shrink:0}
+.sb{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--bdr);border-radius:8px;padding:7px 10px;transition:.15s}
+.sb:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--accg)}
+.sb input{flex:1;background:none;border:none;outline:none;color:var(--t1);font-size:12px;font-family:inherit}
+.sb input::placeholder{color:var(--t3)}
+
+.sf{padding:0 9px 8px;display:flex;gap:5px;overflow-x:auto;flex-shrink:0}
+.sf::-webkit-scrollbar{height:2px}
+.sfc{padding:3px 9px;border-radius:20px;border:1px solid var(--bdr);background:transparent;color:var(--t3);font-size:10px;font-family:inherit;cursor:pointer;white-space:nowrap;transition:.14s}
+.sfc:hover{border-color:var(--acc);color:var(--acc)}
+.sfc.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+.blist{flex:1;overflow-y:auto;padding:3px 8px 16px;scrollbar-width:thin;scrollbar-color:var(--bdr2) transparent}
+.slabel{font-size:9px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--t3);padding:9px 6px 4px;display:flex;align-items:center;gap:6px}
+.slabel::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.bi{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;cursor:pointer;transition:.14s;border:1px solid transparent;margin-bottom:1px}
+.bi:hover{background:var(--bg3);border-color:var(--bdr)}
+.bi.on{background:var(--accg);border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.bico{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.binfo{flex:1;min-width:0}
+.bname{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsec{font-size:9px;color:var(--t3)}
+.bsig{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sig-h{background:var(--grn);box-shadow:0 0 5px var(--grn)}
+.sig-m{background:var(--amb);box-shadow:0 0 5px var(--amb)}
+.sig-l{background:var(--red);box-shadow:0 0 5px var(--red)}
+
+/* ── HEADER ── */
+#mhdr{background:var(--bg2);border-bottom:1px solid var(--bdr);flex-shrink:0}
+.bhero{padding:16px 22px 0;display:flex;align-items:flex-start;gap:13px;min-height:76px}
+.bhero-logo{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:#fff;flex-shrink:0}
+.bhero-info{flex:1;min-width:0}
+.bhero-name{font-size:20px;font-weight:800;line-height:1}
+.bhero-tag{font-size:11px;color:var(--t2);margin-top:3px}
+.hmeta{display:flex;gap:7px;margin-top:6px;flex-wrap:wrap}
+.hmc{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t3);background:var(--bg3);border:1px solid var(--bdr);padding:3px 8px;border-radius:4px}
+.hmc span{color:var(--t2);font-weight:500}
+.hbtn{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:.14s}
+.hbtn-p{background:var(--amb);color:#0a0a0a}
+.hbtn-p:hover{filter:brightness(1.1)}
+.hbtn-g{background:transparent;color:var(--t2);border:1px solid var(--bdr)}
+.hbtn-g:hover{border-color:var(--acc);color:var(--acc)}
+
+.tabs{display:flex;padding:0 16px;margin-top:9px;overflow-x:auto}
+.tabs::-webkit-scrollbar{height:2px}
+.tb{padding:9px 15px;font-size:12px;font-weight:500;color:var(--t3);cursor:pointer;border:none;background:none;font-family:inherit;border-bottom:2px solid transparent;transition:.14s;white-space:nowrap}
+.tb:hover{color:var(--t2)}
+.tb.on{color:var(--amb);border-bottom-color:var(--amb);font-weight:600}
+
+/* ── PANELS ── */
+#panels{flex:1;overflow-y:auto;padding:18px 20px}
+.panel{display:none}
+.panel.on{display:block}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.span2{grid-column:span 2}
+.span3{grid-column:span 3}
+
+/* ── CARDS ── */
+.card{background:var(--bg3);border:1px solid var(--bdr);border-radius:11px;padding:15px;transition:.15s}
+.card:hover{border-color:var(--bdr2)}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.ct{font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--t3)}
+.badge{font-size:9px;padding:2px 7px;border-radius:4px;font-weight:700}
+.b-g{background:var(--grnG);color:var(--grn)}
+.b-r{background:var(--redG);color:var(--red)}
+.b-a{background:var(--ambg);color:var(--amb)}
+.b-b{background:var(--accg);color:var(--acc)}
+.b-p{background:var(--purG);color:var(--pur)}
+.b-c{background:var(--cynG);color:var(--cyn)}
+.b-pk{background:var(--pinkG);color:var(--pink)}
+
+/* ── KPI ── */
+.kv{font-size:23px;font-weight:800;line-height:1;margin-bottom:3px}
+.kl{font-size:10px;color:var(--t3)}
+.kd{font-size:10px;font-weight:600;margin-top:5px;display:flex;align-items:center;gap:3px}
+.kd.up{color:var(--grn)}
+.kd.dn{color:var(--red)}
+
+/* ── TAGS ── */
+.tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;margin:2px}
+.t-b{background:var(--accg);color:var(--acc)}
+.t-g{background:var(--grnG);color:var(--grn)}
+.t-a{background:var(--ambg);color:var(--amb)}
+.t-p{background:var(--purG);color:var(--pur)}
+.t-r{background:var(--redG);color:var(--red)}
+.t-c{background:var(--cynG);color:var(--cyn)}
+.t-pk{background:var(--pinkG);color:var(--pink)}
+
+/* ── DIV ── */
+.div{height:1px;background:var(--bdr);margin:12px 0}
+
+/* ── SVG CHART ── */
+.sc{width:100%;overflow:hidden}
+.sc svg{display:block;width:100%}
+
+/* ── INDIA MAP ── */
+.mwrap{background:var(--bg3);border:1px solid var(--bdr);border-radius:11px;padding:15px}
+.mtitle{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--t3);margin-bottom:11px}
+.mgrid{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:490px}
+.st{aspect-ratio:1;border-radius:4px;border:1px solid var(--bdr);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.14s;position:relative}
+.st:hover{transform:scale(1.1);z-index:10;border-color:var(--amb)!important}
+.st span{font-size:7px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);text-align:center;line-height:1.1}
+.st.i0{background:rgba(18,24,56,.45);opacity:.4}
+.st.i1{background:rgba(120,60,20,.4)}
+.st.i2{background:rgba(180,80,20,.45)}
+.st.i3{background:rgba(220,110,20,.5)}
+.st.i4{background:rgba(245,140,30,.65)}
+.st.i5{background:rgba(245,166,35,.9);box-shadow:0 0 7px rgba(245,166,35,.4)}
+.st.opp{border-color:var(--acc)!important;background:rgba(79,142,247,.12)!important}
+
+/* ── TOOLTIP ── */
+#tt{position:fixed;background:var(--bg3);border:1px solid var(--amb);border-radius:9px;padding:10px 13px;font-size:11px;pointer-events:none;z-index:2000;opacity:0;transition:opacity .1s;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#tt.show{opacity:1}
+.ttn{font-weight:700;margin-bottom:5px;color:var(--t1)}
+.ttr{display:flex;justify-content:space-between;gap:14px;color:var(--t3);margin-top:2px}
+.ttr b{color:var(--t2);font-weight:500}
+
+/* ── MEDIA MIX BAR ── */
+.mix-bar{display:flex;height:32px;border-radius:7px;overflow:hidden;margin-top:8px;gap:2px}
+.mix-seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.9);transition:flex .4s;cursor:pointer;border-radius:3px}
+.mix-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.ml-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--t2)}
+.ml-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+
+/* ── CALENDAR ── */
+.cal-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.cal-cell{border-radius:6px;padding:8px 4px;text-align:center;border:1px solid var(--bdr);cursor:default;transition:.14s}
+.cal-cell:hover{border-color:var(--bdr2)}
+.cal-mon{font-size:9px;font-weight:700;text-transform:uppercase;color:var(--t3);margin-bottom:4px}
+.cal-bar{height:5px;border-radius:3px;margin:0 auto 3px;max-width:30px}
+.cal-val{font-size:10px;font-weight:700}
+.c-low{background:rgba(18,24,56,.6)}
+.c-mid{background:rgba(120,60,20,.3)}
+.c-high{background:rgba(245,100,20,.35)}
+.c-peak{background:rgba(245,166,35,.3);border-color:rgba(245,166,35,.5)!important}
+
+/* ── GAUGE ── */
+.gauge{display:flex;align-items:center;gap:9px;padding:6px 0}
+.gl{font-size:11px;color:var(--t3);width:100px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt{flex:1;height:6px;background:var(--bdr);border-radius:3px;overflow:hidden}
+.gf{height:100%;border-radius:3px}
+.gv{font-size:11px;font-weight:700;width:56px;text-align:right;flex-shrink:0}
+
+/* ── CAMPAIGN ROW ── */
+.cr{display:flex;align-items:flex-start;gap:11px;padding:12px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;margin-bottom:7px}
+.cr-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.cr-live{background:var(--grn);box-shadow:0 0 5px var(--grn)}
+.cr-past{background:var(--t4)}
+.cr-info{flex:1}
+.cr-name{font-size:12px;font-weight:600;margin-bottom:3px}
+.cr-meta{font-size:11px;color:var(--t3);line-height:1.5}
+.cr-right{text-align:right;flex-shrink:0}
+.cr-budget{font-size:12px;font-weight:700;color:var(--amb)}
+.cr-status{font-size:9px;font-weight:700}
+
+/* ── AUDIENCE ── */
+.aud-split{display:flex;gap:0;height:12px;border-radius:6px;overflow:hidden;margin-bottom:4px}
+.aud-m{background:var(--acc)}
+.aud-f{background:var(--pink)}
+.aud-label{font-size:10px;color:var(--t3);margin-top:3px}
+
+/* ── AFFINITY CARD ── */
+.aff-item{display:flex;align-items:center;gap:10px;padding:9px;background:var(--bg);border:1px solid var(--bdr);border-radius:7px;margin-bottom:6px}
+.aff-ico{font-size:18px;width:32px;text-align:center;flex-shrink:0}
+.aff-label{font-size:12px;font-weight:500;flex:1}
+.aff-score{font-size:13px;font-weight:800}
+.aff-bar{flex:1;height:5px;background:var(--bdr);border-radius:3px;overflow:hidden;max-width:80px}
+.aff-fill{height:100%;border-radius:3px}
+
+/* ── AGENCY BOX ── */
+.ag-box{padding:12px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px}
+.ag-name{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.ag-role{font-size:10px;color:var(--t3)}
+
+/* ── PITCH ── */
+.pcard{background:linear-gradient(135deg,rgba(245,166,35,.06),rgba(159,122,234,.04));border:1px solid rgba(245,166,35,.2);border-radius:11px;padding:18px}
+.psect{margin-bottom:17px}
+.pstit{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--amb);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.pstit::before{content:'';width:3px;height:13px;background:var(--amb);border-radius:2px;flex-shrink:0}
+.pp{display:flex;gap:9px;margin-bottom:6px;font-size:12px;color:var(--t2);line-height:1.55}
+.pp::before{content:'→';color:var(--amb);flex-shrink:0;margin-top:1px}
+.pabox{background:var(--ambg);border:1px solid rgba(245,166,35,.25);border-radius:8px;padding:12px}
+.pabox p{font-size:12px;color:var(--t2);line-height:1.65}
+.dmchips{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.dmc{padding:5px 11px;background:var(--bg);border:1px solid var(--bdr);border-radius:6px;font-size:11px;color:var(--t2)}
+
+/* ── COMP TABLE ── */
+.ctbl{width:100%;border-collapse:collapse}
+.ctbl th{text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--t3);padding:6px 9px;border-bottom:1px solid var(--bdr)}
+.ctbl td{padding:7px 9px;font-size:12px;border-bottom:1px solid rgba(24,34,74,.4);color:var(--t2)}
+.ctbl tr:last-child td{border:none}
+.ctbl td:first-child{color:var(--t1);font-weight:500}
+
+/* ── INV CARD ── */
+.inv-card{padding:12px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;margin-bottom:7px}
+.inv-type{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px}
+.inv-name{font-size:12px;font-weight:600;margin-bottom:3px}
+.inv-desc{font-size:11px;color:var(--t3);line-height:1.45}
+
+/* ── LIVE DOT ── */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.ldot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--grn);animation:pulse 2s infinite;margin-right:4px;vertical-align:middle}
+
+/* ── LEGEND ── */
+.leg{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px}
+.li{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--t3)}
+.ld{width:10px;height:10px;border-radius:2px}
+
+/* ── COMPETITOR INTEL ── */
+.ci-section{margin-bottom:16px}
+.ci-brand-row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;margin-bottom:5px;transition:.13s}
+.ci-brand-row:hover{border-color:var(--bdr2)}
+.ci-brand-row.is-selected{border-color:var(--amb);background:var(--ambg)}
+.ci-rank{width:20px;font-size:11px;font-weight:800;color:var(--t3);flex-shrink:0;text-align:center}
+.ci-bname{width:120px;font-size:12px;font-weight:600;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-bar-wrap{flex:1;height:8px;background:var(--bdr);border-radius:4px;overflow:hidden}
+.ci-bar-fill{height:100%;border-radius:4px;transition:width .5s}
+.ci-spend{width:72px;font-size:11px;font-weight:700;text-align:right;flex-shrink:0}
+.ci-mix-mini{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:1px;width:90px;flex-shrink:0}
+.ci-mix-seg{height:100%}
+.ci-sov{width:38px;font-size:10px;font-weight:700;text-align:right;flex-shrink:0;color:var(--t3)}
+
+/* Channel matrix */
+.cmat{width:100%;border-collapse:separate;border-spacing:3px}
+.cmat th{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--t3);padding:5px 6px;text-align:center;white-space:nowrap}
+.cmat th.ch-prop{text-align:left;font-size:10px;color:var(--t2);font-weight:600;letter-spacing:0;text-transform:none;min-width:130px}
+.cmat td.ch-prop{font-size:11px;color:var(--t2);padding:5px 7px;background:var(--bg);border-radius:5px;white-space:nowrap}
+.cmat td.ch-prop span{font-size:9px;color:var(--t3);display:block;margin-top:1px}
+.cm-cell{text-align:center;padding:3px}
+.cm-dot{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:10px;font-weight:700;transition:.14s;cursor:default}
+.cm-0{background:rgba(18,24,56,.4);color:var(--t4)}
+.cm-1{background:rgba(120,60,20,.3);color:#c97a30}
+.cm-2{background:rgba(245,140,30,.4);color:#f5a020}
+.cm-3{background:rgba(245,166,35,.85);color:#0a0800;box-shadow:0 0 6px rgba(245,166,35,.35)}
+.cm-self-3{background:rgba(79,142,247,.85);color:#fff;box-shadow:0 0 6px rgba(79,142,247,.35)}
+.cm-self-2{background:rgba(79,142,247,.5);color:#eef2ff}
+.cm-self-1{background:rgba(79,142,247,.25);color:#9eaad6}
+
+/* Gap analysis */
+.gap-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;margin-bottom:6px}
+.gap-ico{font-size:18px;width:28px;text-align:center;flex-shrink:0}
+.gap-info{flex:1}
+.gap-title{font-size:12px;font-weight:600;margin-bottom:2px}
+.gap-desc{font-size:11px;color:var(--t3);line-height:1.4}
+.gap-type{font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;flex-shrink:0}
+
+/* Trend multi-line */
+.trend-legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.tl-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--t2)}
+.tl-line{width:20px;height:3px;border-radius:2px;flex-shrink:0}
+
+/* SOV ring */
+.sov-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sov-item{display:flex;flex-direction:column;align-items:center;gap:4px}
+.sov-ring{position:relative;width:52px;height:52px}
+.sov-ring svg{position:absolute;top:0;left:0;transform:rotate(-90deg)}
+.sov-val{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:11px;font-weight:800}
+.sov-name{font-size:9px;color:var(--t3);text-align:center;max-width:60px}
+
+@media(max-width:860px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.span2{grid-column:span 1}}
+@media print{
+  #sidebar,#mhdr{display:none!important}
+  body{background:#fff;color:#000;overflow:auto}
+  #main{overflow:visible}#panels{overflow:visible}
+  .panel{display:block!important}
+  .card,.pcard,.mwrap{border:1px solid #ccc!important;background:#fff!important}
+  .mix-seg,.cal-cell{border:1px solid #ddd!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="s-top">
+    <div class="logo">
+      <div class="logo-box">📡</div>
+      <div>
+        <div class="logo-text">AdSales Intel</div>
+        <div class="logo-sub">Media Industry Platform</div>
+      </div>
+    </div>
+  </div>
+  <div class="s-search">
+    <div class="sb">
+      <span style="color:var(--t3);font-size:14px">&#9906;</span>
+      <input type="text" id="srch" placeholder="Search advertisers…" autocomplete="off">
+    </div>
+  </div>
+  <div class="sf" id="sfilter">
+    <button class="sfc on" data-s="all">All</button>
+    <button class="sfc" data-s="FMCG">FMCG</button>
+    <button class="sfc" data-s="Auto">Auto</button>
+    <button class="sfc" data-s="BFSI">BFSI</button>
+    <button class="sfc" data-s="Telecom">Telecom</button>
+    <button class="sfc" data-s="EdTech">EdTech</button>
+    <button class="sfc" data-s="E-Com">E-Com</button>
+    <button class="sfc" data-s="F&amp;B">F&amp;B</button>
+    <button class="sfc" data-s="Health">Health</button>
+    <button class="sfc" data-s="Sports">Sports</button>
+    <button class="sfc" data-s="Luxury">Luxury</button>
+  </div>
+  <div class="blist" id="blist"></div>
+</aside>
+
+<!-- MAIN -->
+<main id="main">
+  <div id="mhdr">
+    <div class="bhero" id="bhero">
+      <div id="nob" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:80px;color:var(--t3);gap:8px;opacity:.45">
+        <div style="font-size:36px;opacity:.25">📡</div>
+        <p style="font-size:12px;text-align:center;max-width:220px;line-height:1.6">Select an advertiser to load full media intelligence</p>
+      </div>
+    </div>
+    <div class="tabs" id="tabs" style="display:none">
+      <button class="tb on" data-t="ov">Ad Spend Overview</button>
+      <button class="tb" data-t="in">India Media Map</button>
+      <button class="tb" data-t="mx">Media Mix</button>
+      <button class="tb" data-t="cp">Campaigns</button>
+      <button class="tb" data-t="au">Audience Fit</button>
+      <button class="tb" data-t="pb">Pitch Brief</button>
+      <button class="tb" data-t="ci">🔍 Competitor Intel</button>
+    </div>
+  </div>
+  <div id="panels">
+    <div class="panel on" id="p-ov"></div>
+    <div class="panel" id="p-in"></div>
+    <div class="panel" id="p-mx"></div>
+    <div class="panel" id="p-cp"></div>
+    <div class="panel" id="p-au"></div>
+    <div class="panel" id="p-pb"></div>
+    <div class="panel" id="p-ci"></div>
+  </div>
+</main>
+</div>
+
+<!-- TOOLTIP -->
+<div id="tt">
+  <div class="ttn" id="ttn"></div>
+  <div class="ttr"><span>Media Spend</span><b id="ttsp"></b></div>
+  <div class="ttr"><span>Intensity</span><b id="ttit"></b></div>
+  <div class="ttr"><span>Top Medium</span><b id="ttmd"></b></div>
+  <div class="ttr"><span>Key Channels</span><b id="ttch"></b></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// SECTOR COLOURS
+// ═══════════════════════════════════════════
+var SC={FMCG:'#22c98e',Auto:'#4f8ef7',BFSI:'#f5a623',Telecom:'#9f7aea',
+        EdTech:'#0fcfdf','E-Com':'#f472b6','F&B':'#f05252',
+        Health:'#14d9c4',Sports:'#fb923c',Luxury:'#c084fc'};
+
+// Media medium colours
+var MC={TV:'#4f8ef7',Digital:'#22c98e',OTT:'#9f7aea',Print:'#f5a623',
+        Radio:'#f05252',OOH:'#0fcfdf',Cinema:'#f472b6'};
+
+// ═══════════════════════════════════════════
+// INDIA STATE GRID
+// ═══════════════════════════════════════════
+var STATES=[
+  [0,5,'J&K','Jammu & Kashmir'],
+  [1,4,'HP','Himachal Pradesh'],[1,6,'LA','Ladakh'],
+  [2,2,'PB','Punjab'],[2,3,'HR','Haryana'],[2,4,'UK','Uttarakhand'],[2,5,'DL','Delhi'],
+  [3,1,'RJ','Rajasthan'],[3,3,'UP','Uttar Pradesh'],[3,4,'BR','Bihar'],
+  [3,6,'AS','Assam'],[3,7,'AR','Arunachal Pradesh'],
+  [4,0,'GJ','Gujarat'],[4,2,'MP','Madhya Pradesh'],[4,4,'JH','Jharkhand'],
+  [4,5,'WB','West Bengal'],[4,6,'MG','Meghalaya'],[4,7,'MN','Manipur'],
+  [5,1,'MH','Maharashtra'],[5,3,'CG','Chhattisgarh'],[5,4,'OD','Odisha'],[5,7,'MZ','Mizoram'],
+  [6,0,'GA','Goa'],[6,1,'KA','Karnataka'],[6,2,'TG','Telangana'],[6,3,'AP','Andhra Pradesh'],
+  [7,1,'KL','Kerala'],[7,2,'TN','Tamil Nadu'],[7,3,'PY','Puducherry'],
+];
+
+// ═══════════════════════════════════════════
+// BRAND LIST
+// ═══════════════════════════════════════════
+var BRANDS=[
+  {id:'HUL',n:'HUL',s:'FMCG',sig:'h',tag:"India's Largest FMCG Advertiser"},
+  {id:'PG',n:'P&G India',s:'FMCG',sig:'h',tag:'Personal Care & Home Care Giant'},
+  {id:'ITC',n:'ITC',s:'FMCG',sig:'h',tag:'Diversified FMCG & Cigarettes Conglomerate'},
+  {id:'Marico',n:'Marico',s:'FMCG',sig:'m',tag:'Personal Care & Foods Brand'},
+  {id:'Dabur',n:'Dabur',s:'FMCG',sig:'h',tag:'Ayurvedic FMCG Leader'},
+  {id:'Colgate',n:'Colgate',s:'FMCG',sig:'m',tag:'Oral Care Market Leader'},
+  {id:'Godrej',n:'Godrej Consumer',s:'FMCG',sig:'m',tag:'Home & Personal Care'},
+  {id:'Britannia',n:'Britannia',s:'FMCG',sig:'h',tag:'India\'s No.1 Biscuit Brand'},
+  {id:'Nestle',n:'Nestle India',s:'FMCG',sig:'h',tag:'Nutrition, Health & Wellness'},
+  {id:'Amul',n:'Amul',s:'FMCG',sig:'h',tag:'The Taste of India'},
+  {id:'Maruti',n:'Maruti Suzuki',s:'Auto',sig:'h',tag:'India\'s Largest Automaker'},
+  {id:'Hyundai',n:'Hyundai India',s:'Auto',sig:'h',tag:'Value & Premium Auto Segments'},
+  {id:'TataM',n:'Tata Motors',s:'Auto',sig:'h',tag:'EV & Commercial Vehicle Leader'},
+  {id:'Hero',n:'Hero MotoCorp',s:'Auto',sig:'h',tag:'World\'s Largest 2-Wheeler Brand'},
+  {id:'Honda2W',n:'Honda 2W',s:'Auto',sig:'m',tag:'Premium 2-Wheeler Segment'},
+  {id:'TVS',n:'TVS Motor',s:'Auto',sig:'m',tag:'Technology-Driven Two-Wheelers'},
+  {id:'MG',n:'MG Motor',s:'Auto',sig:'m',tag:'Premium SUV Disruptor'},
+  {id:'Kia',n:'Kia India',s:'Auto',sig:'m',tag:'Youthful SUV Brand'},
+  {id:'LIC',n:'LIC',s:'BFSI',sig:'h',tag:'India\'s Largest Insurer'},
+  {id:'HDFC',n:'HDFC Bank',s:'BFSI',sig:'h',tag:'India\'s Largest Private Bank'},
+  {id:'SBI',n:'SBI',s:'BFSI',sig:'h',tag:'India\'s Largest Public Sector Bank'},
+  {id:'Bajaj',n:'Bajaj Allianz',s:'BFSI',sig:'m',tag:'General Insurance Leader'},
+  {id:'PolicyB',n:'PolicyBazaar',s:'BFSI',sig:'m',tag:'InsureTech Platform'},
+  {id:'PhonePe',n:'PhonePe',s:'BFSI',sig:'h',tag:'India\'s No.1 UPI Payments App'},
+  {id:'Paytm',n:'Paytm',s:'BFSI',sig:'m',tag:'Fintech & Payments Platform'},
+  {id:'Groww',n:'Groww',s:'BFSI',sig:'m',tag:'Retail Investment Platform'},
+  {id:'Jio',n:'Jio',s:'Telecom',sig:'h',tag:'India\'s Largest Telecom Operator'},
+  {id:'Airtel',n:'Airtel',s:'Telecom',sig:'h',tag:'Premium Telecom & DTH'},
+  {id:'Vi',n:'Vodafone Idea',s:'Telecom',sig:'l',tag:'Value Telecom Segment'},
+  {id:'BYJUS',n:"BYJU'S",s:'EdTech',sig:'l',tag:'K-12 Learning Platform'},
+  {id:'Vedantu',n:'Vedantu',s:'EdTech',sig:'m',tag:'Live Online Tutoring'},
+  {id:'Unacademy',n:'Unacademy',s:'EdTech',sig:'m',tag:'Exam Preparation Platform'},
+  {id:'upGrad',n:'upGrad',s:'EdTech',sig:'m',tag:'Higher Ed & Upskilling'},
+  {id:'Amazon',n:'Amazon India',s:'E-Com',sig:'h',tag:'E-Commerce & Cloud Giant'},
+  {id:'Flipkart',n:'Flipkart',s:'E-Com',sig:'h',tag:'India\'s Homegrown E-Com Leader'},
+  {id:'Meesho',n:'Meesho',s:'E-Com',sig:'m',tag:'Social Commerce Platform'},
+  {id:'Myntra',n:'Myntra',s:'E-Com',sig:'h',tag:'India\'s Fashion Destination'},
+  {id:'Nykaa',n:'Nykaa',s:'E-Com',sig:'h',tag:'Beauty & Lifestyle D2C'},
+  {id:'boAt',n:'boAt',s:'E-Com',sig:'h',tag:'India\'s No.1 Audio Brand'},
+  {id:'CocaCola',n:'Coca-Cola India',s:'F&B',sig:'h',tag:'Beverages Giant'},
+  {id:'PepsiCo',n:'PepsiCo India',s:'F&B',sig:'h',tag:'Snacks & Beverages Conglomerate'},
+  {id:'RedBull',n:'Red Bull India',s:'F&B',sig:'h',tag:'Energy Drink & Extreme Sports'},
+  {id:'Haldirams',n:"Haldiram's",s:'F&B',sig:'m',tag:'Traditional Snacks & Sweets'},
+  {id:'Maggi',n:'Maggi (Nestle)',s:'F&B',sig:'h',tag:'India\'s No.1 Instant Noodles'},
+  {id:'Apollo',n:'Apollo Hospitals',s:'Health',sig:'h',tag:'India\'s Largest Hospital Chain'},
+  {id:'Cipla',n:'Cipla',s:'Health',sig:'m',tag:'Pharma & Consumer Health'},
+  {id:'Himalaya',n:'Himalaya Drug Co.',s:'Health',sig:'m',tag:'Herbal Wellness Brand'},
+  {id:'Dream11',n:'Dream11',s:'Sports',sig:'h',tag:'India\'s Largest Fantasy Sports'},
+  {id:'MPL',n:'MPL',s:'Sports',sig:'m',tag:'Mobile Gaming & Fantasy'},
+  {id:'My11C',n:'My11Circle',s:'Sports',sig:'m',tag:'Cricket Fantasy Platform'},
+  {id:'Titan',n:'Titan / Tanishq',s:'Luxury',sig:'h',tag:'Watches, Jewellery & Eyewear'},
+  {id:'Raymond',n:'Raymond',s:'Luxury',sig:'m',tag:'Premium Textiles & Suiting'},
+  {id:'Manyavar',n:'Manyavar',s:'Luxury',sig:'h',tag:'Ethnic Wear Market Leader'},
+  {id:'Puma',n:'Puma India',s:'Luxury',sig:'h',tag:'Sports Fashion & Lifestyle'},
+  {id:'Nike',n:'Nike India',s:'Luxury',sig:'h',tag:'Athletic Footwear & Apparel'},
+  {id:'Adidas',n:'Adidas India',s:'Luxury',sig:'h',tag:'Global Sportswear Leader'},
+];
+
+// ═══════════════════════════════════════════
+// RICH MEDIA DATA — 3 FLAGSHIP BRANDS
+// ═══════════════════════════════════════════
+var RICH={
+HUL:{
+  totalSpend:'₹4,250 Cr', spendG:'+14.2%', sov:'18.4%', sov_label:'FMCG category', activeCampaigns:7,
+  mediaMix:{TV:42,Digital:28,OTT:12,Print:8,OOH:6,Radio:3,Cinema:1},
+  spendTrend:[290,310,340,380,420,360,310,340,390,440,470,400],
+  tv:{
+    spend:'₹1,785 Cr', pct:'42%',
+    channels:['Star Plus','Colors','Zee TV','Sun TV','Star Vijay','Star Maa','ETV Telugu','Asianet','Jalsha','Sony SAB'],
+    genres:['GEC (Prime Time)','Movies','Reality TV','Mythological'],
+    dayparts:['Prime Time 8–11pm (55%)','Morning 7–9am (20%)','Afternoon 12–3pm (15%)','Late Night (10%)'],
+    fct:'9,200 FCT sec/week', grp:'2,800 GRPs/month', reach:'280M+ TV viewers',
+  },
+  digital:{
+    spend:'₹1,190 Cr', pct:'28%',
+    platforms:['YouTube','Instagram','Facebook','Google DV360 (Programmatic)','Hotstar Pre-Roll'],
+    formats:['Online Video 60%','Display/Banner 20%','Native & Influencer 12%','Search SEM 8%'],
+    targetAge:'18–45', devices:'Mobile 72%, Desktop 28%',
+  },
+  ott:{
+    spend:'₹510 Cr', pct:'12%',
+    platforms:['JioCinema','Disney+ Hotstar','Amazon Prime Video','Sony LIV','ZEE5'],
+    contentPref:['Hindi GEC Web Series','Reality Shows','Blockbuster Films','IPL & Cricket'],
+    adFormats:['Pre-Roll 15s/30s','Mid-Roll','Branded Content','Masthead Takeover'],
+  },
+  print:{
+    spend:'₹340 Cr', pct:'8%',
+    pubs:['Times of India','Hindustan Times','Dainik Bhaskar','Dainik Jagran','Navbharat Times','The Hindu','Ananda Bazar'],
+    formats:['Full Page Color','Half Page','Jacket Wrap','Inserts'],
+  },
+  ooh:{spend:'₹255 Cr', pct:'6%', markets:['Mumbai','Delhi','Bengaluru','Hyderabad','Chennai','Ahmedabad']},
+  radio:{spend:'₹127 Cr', pct:'3%', stations:['Radio Mirchi','Red FM','Big FM'], cities:'Top 20 cities'},
+  si:{MH:5,DL:5,KA:4,TN:4,GJ:4,UP:4,RJ:3,WB:3,AP:3,TG:3,PB:3,HR:3,MP:2,KL:3,BR:2,OD:2,CG:1,GA:2,HP:1,UK:1},
+  stateMedia:{MH:'TV+Digital+OTT',DL:'TV+Digital+OOH',TN:'TV+Print+OTT',UP:'TV+Radio+OOH',GJ:'TV+Print'},
+  stateSpend:{MH:'₹680 Cr',DL:'₹520 Cr',TN:'₹380 Cr',UP:'₹420 Cr',KA:'₹310 Cr',GJ:'₹290 Cr'},
+  opp:['AS','MG','MN','MZ'],
+  calendar:{Jan:3,Feb:3,Mar:4,Apr:5,May:4,Jun:3,Jul:3,Aug:3,Sep:4,Oct:5,Nov:5,Dec:4},
+  peakPeriods:['IPL (Apr–May): ₹680 Cr','Festive Diwali (Oct–Nov): ₹740 Cr','Summer (Mar–May): ₹490 Cr'],
+  campaigns:[
+    {n:'Surf Excel #DaagAchheHain',med:'TV + Digital + OTT',dur:'Mar–Jun 2025',budget:'₹180 Cr',agency:'Mindshare',live:true},
+    {n:'Dove Real Beauty 2025',med:'OTT + Digital + Influencer',dur:'Apr–Aug 2025',budget:'₹110 Cr',agency:'Mindshare',live:true},
+    {n:'Lifebuoy Suraksha',med:'TV + Radio + OOH',dur:'Feb–May 2025',budget:'₹130 Cr',agency:'Mindshare',live:true},
+    {n:'Horlicks Back to School',med:'TV + Print + Digital',dur:'May–Jul 2025',budget:'₹95 Cr',agency:'Mindshare',live:false},
+    {n:'Closeup Diwali Edition',med:'TV + OTT + Social',dur:'Oct–Nov 2024',budget:'₹75 Cr',agency:'Mindshare',live:false},
+  ],
+  agency:{media:'Mindshare (WPP)',creative:'Lowe Lintas + Ogilvy India',trading:'GroupM Nexus',contact:'media.buying@mindshareworld.com'},
+  audience:{
+    primary:'Women 25–44 (Homemakers + Working)',
+    secondary:'Men 18–35 (Urban Youth)',
+    sec:'SEC A, B, C',
+    gender:'Women 62%, Men 38%',
+    lang:'Hindi 42%, Regional 40%, English 18%',
+    geo:'Pan India — 9 out of 10 households',
+    affinities:[
+      {ico:'📺',label:'GEC / Daily Soaps',score:96,col:'#4f8ef7'},
+      {ico:'🎬',label:'Bollywood / Hindi Films',score:88,col:'#9f7aea'},
+      {ico:'🏏',label:'Cricket (IPL / Intl)',score:82,col:'#22c98e'},
+      {ico:'♀',label:'Women\'s Content / Reality',score:91,col:'#f472b6'},
+      {ico:'🍳',label:'Food & Lifestyle Shows',score:78,col:'#f5a623'},
+      {ico:'📰',label:'News (Hindi GEC News)',score:64,col:'#0fcfdf'},
+    ],
+  },
+  pitchAngle:"HUL is India's #1 TV and digital advertiser. They look for scale, reach, and contextual relevance — especially in GEC prime time, women's content, and cricket. Pitch your inventory by demonstrating audience overlap with SEC B/C homemakers aged 25–45. Branded content, sponsorships for cookery or lifestyle shows, and OTT pre-roll in Hindi drama content are high-conversion formats for this buyer.",
+  inventory:['GEC Prime Time Spots 8–11pm','IPL Co-Presenting Sponsorship','Hindi Film Pre-Roll (OTT)','Women\'s Reality Show Brand Integration','Festive Diwali Road Block Campaign'],
+  dm:['Group Head – Media, Mindshare India','VP Marketing – Home Care HUL','VP Marketing – Beauty & Personal Care HUL','Head of Digital, HUL'],
+  ws:"HUL is under-invested in Northeast India OTT and regional language CTV. Tamil Nadu and Kerala premium digital inventory (beyond TV) is also an opportunity. Audio streaming and podcast advertising is a current blind spot.",
+  compSpend:[{n:'HUL',sp:4250},{n:'P&G',sp:2100},{n:'ITC',sp:1840},{n:'Dabur',sp:1620},{n:'Marico',sp:980}],
+},
+
+Dream11:{
+  totalSpend:'₹1,620 Cr', spendG:'+38.4%', sov:'54.2%', sov_label:'Fantasy Sports category', activeCampaigns:5,
+  mediaMix:{TV:38,Digital:32,OTT:18,OOH:8,Radio:2,Print:1,Cinema:1},
+  spendTrend:[80,90,140,220,160,90,80,100,130,180,110,240],
+  tv:{
+    spend:'₹615 Cr', pct:'38%',
+    channels:['Star Sports','Sony Sports','DD Sports','Colors HD','Star Plus','Star Sports 1 Hindi'],
+    genres:['Live Cricket','Sports News','Sports Reality','Cricket-Centric GEC'],
+    dayparts:['Live Match Slots (60%)','Pre/Post Match (25%)','Sports News 6–8pm (15%)'],
+    fct:'4,800 FCT sec/week', grp:'1,600 GRPs/month', reach:'160M cricket viewers',
+  },
+  digital:{
+    spend:'₹518 Cr', pct:'32%',
+    platforms:['YouTube','Instagram Reels','Twitter/X','Facebook','Programmatic Video'],
+    formats:['Video Ads 65%','Social Ads 25%','Performance/App Install 10%'],
+    targetAge:'18–35 Male', devices:'Mobile 88%, Desktop 12%',
+  },
+  ott:{
+    spend:'₹292 Cr', pct:'18%',
+    platforms:['JioCinema (IPL)','Hotstar (ICC Matches)','YouTube Premium'],
+    contentPref:['Live Cricket','Sports Highlights','Cricket Chat Shows'],
+    adFormats:['Live Match Pre-Roll','Branded Score Cards','Pause Ads','Match Sponsorship'],
+  },
+  print:{spend:'₹16 Cr',pct:'1%',pubs:['Times of India','Hindustan Times','Mid-Day'],formats:['Half Page','Sports Section Strip']},
+  ooh:{spend:'₹130 Cr',pct:'8%',markets:['Mumbai','Delhi','Hyderabad','Bengaluru','Chennai','Kolkata','Jaipur','Patna']},
+  radio:{spend:'₹32 Cr',pct:'2%',stations:['Radio Mirchi','Red FM','Big FM'],cities:'Cricket-fanatic Tier-1/2 cities'},
+  si:{MH:5,DL:5,KA:4,TN:4,GJ:4,UP:5,RJ:4,WB:4,AP:4,TG:4,PB:4,HR:4,MP:3,KL:3,BR:5,OD:4,CG:3,GA:2,HP:2,UK:2,AS:3},
+  stateMedia:{MH:'TV+OTT+Digital',UP:'TV+OOH+Digital',BR:'TV+OOH+Radio',WB:'TV+Digital',TN:'TV+Digital+OTT'},
+  stateSpend:{MH:'₹230 Cr',UP:'₹195 Cr',BR:'₹160 Cr',DL:'₹175 Cr',WB:'₹120 Cr',TN:'₹100 Cr'},
+  opp:['HP','UK','MN','AR','MZ','GA'],
+  calendar:{Jan:2,Feb:2,Mar:4,Apr:5,May:5,Jun:2,Jul:2,Aug:2,Sep:3,Oct:3,Nov:3,Dec:5},
+  peakPeriods:['IPL Season (Apr–May): ₹580 Cr','T20 World Cup (Jun/Oct): ₹280 Cr','Year-End (Dec): ₹200 Cr'],
+  campaigns:[
+    {n:'Dream11 IPL 2025 — Title Sponsor',med:'TV (Star Sports) + JioCinema + OOH',dur:'Mar–Jun 2025',budget:'₹670 Cr',agency:'Madison World',live:true},
+    {n:'Khelo Dimaag Se — Brand Campaign',med:'TV + Digital + OTT',dur:'Feb–May 2025',budget:'₹95 Cr',agency:'Madison World',live:true},
+    {n:'PKL Fantasy Season 11',med:'Sony Sports TV + Digital',dur:'Dec 2024–Feb 2025',budget:'₹45 Cr',agency:'Madison World',live:false},
+    {n:'ICC Champions Trophy 2025',med:'Star Sports + Hotstar',dur:'Feb–Mar 2025',budget:'₹120 Cr',agency:'Madison World',live:false},
+  ],
+  agency:{media:'Madison World',creative:'Famous Innovations',trading:'Madison BMB',contact:'planning@madisonworld.in'},
+  audience:{
+    primary:'Men 18–34 (Cricket fans, Tier 1–3)',
+    secondary:'Men 35–45 (Fantasy veterans)',
+    sec:'SEC B, C',
+    gender:'Men 82%, Women 18%',
+    lang:'Hindi 55%, Tamil 10%, Telugu 10%, Others 25%',
+    geo:'Pan India — Heavy in UP, Bihar, MH, WB, TN',
+    affinities:[
+      {ico:'🏏',label:'Live Cricket (IPL/ICC)',score:99,col:'#22c98e'},
+      {ico:'⚽',label:'Football (ISL/Euro)',score:72,col:'#4f8ef7'},
+      {ico:'🏒',label:'Kabaddi & PKL',score:68,col:'#f5a623'},
+      {ico:'📱',label:'Mobile Gaming Content',score:84,col:'#9f7aea'},
+      {ico:'🎤',label:'Bollywood & Music',score:61,col:'#f472b6'},
+      {ico:'📺',label:'Sports News & Analysis',score:77,col:'#0fcfdf'},
+    ],
+  },
+  pitchAngle:"Dream11 is laser-focused on live sports — cricket above all. They will pay premium rates for live cricket spots, match-day OTT pre-roll, and sports-adjacent digital inventory. For non-cricket properties (football, kabaddi, esports), pitch using their stated ambition to expand beyond cricket. Vernacular sports content in Hindi, Tamil, and Telugu is underpenetrated in their current plan.",
+  inventory:['Live Cricket Match Day Spots','IPL Co-Associate Sponsorship','OTT Match Pre-Roll (15s)','Sports Studio Show Presenting Sponsor','Kabaddi / Football Brand Integration'],
+  dm:['CMO — Dream11','VP Brand & Partnerships — Dream11','Head of Sports Acquisitions — Dream11','Group Head – Madison World Sports'],
+  ws:"Dream11 spends almost nothing in print. Northeast, Goa, and Himalayan states have minimal OOH and TV presence — a regional sports property in those geographies is an unclaimed opportunity. Audio/podcast sports content is another white space.",
+  compSpend:[{n:'Dream11',sp:1620},{n:'MPL',sp:380},{n:'My11Circle',sp:290},{n:'WinZO',sp:210},{n:'Rummy Circle',sp:140}],
+},
+
+Jio:{
+  totalSpend:'₹3,100 Cr', spendG:'+9.8%', sov:'41.3%', sov_label:'Telecom category', activeCampaigns:9,
+  mediaMix:{TV:28,Digital:35,OTT:20,OOH:10,Print:4,Radio:2,Cinema:1},
+  spendTrend:[200,210,260,310,280,230,220,240,280,310,330,430],
+  tv:{
+    spend:'₹868 Cr', pct:'28%',
+    channels:['Star Sports (Cricket)','Star Plus','Colors','Zee TV','Sun TV','News18','NDTV','Republic','Colors Kannada','Gemini TV'],
+    genres:['Live Sports','GEC','News','Movies'],
+    dayparts:['Prime Time 8–11pm (45%)','Sports Live (35%)','News Peak 7–9pm (20%)'],
+    fct:'6,800 FCT sec/week', grp:'2,100 GRPs/month', reach:'250M TV viewers',
+  },
+  digital:{
+    spend:'₹1,085 Cr', pct:'35%',
+    platforms:['YouTube','Google Search','Instagram','Facebook','Programmatic Display','LinkedIn'],
+    formats:['Video 55%','Programmatic Display 25%','Search SEM 15%','Social 5%'],
+    targetAge:'15–45', devices:'Mobile 80%, Desktop 20%',
+  },
+  ott:{
+    spend:'₹620 Cr', pct:'20%',
+    platforms:['JioCinema (Own Property)','Hotstar','Amazon Prime','Sony LIV'],
+    contentPref:['Sports / IPL','Hindi Web Series','Blockbuster Films','Reality Shows'],
+    adFormats:['Masthead Takeover','Pre-Roll','Branded Series','CTV Ads'],
+  },
+  print:{spend:'₹124 Cr',pct:'4%',pubs:['TOI','HT','The Hindu','Dainik Bhaskar','ET'],formats:['Full Page','Branded Supplement']},
+  ooh:{spend:'₹310 Cr',pct:'10%',markets:['PAN India — 100 cities','Metro Airports','Railway Stations','Highways']},
+  radio:{spend:'₹62 Cr',pct:'2%',stations:['Radio Mirchi','Big FM','Red FM'],cities:'Top 30 cities'},
+  si:{MH:5,DL:5,KA:5,TN:5,GJ:5,UP:5,RJ:4,WB:4,AP:4,TG:4,PB:4,HR:4,MP:4,KL:4,BR:4,OD:3,CG:3,GA:3,HP:3,UK:3,AS:4,AR:2,MN:2,MZ:2},
+  stateMedia:{MH:'TV+Digital+OTT+OOH',DL:'TV+Digital+OTT+Transit OOH',TN:'TV+Digital+OTT',UP:'TV+Digital+OOH+Radio'},
+  stateSpend:{MH:'₹490 Cr',DL:'₹420 Cr',TN:'₹310 Cr',UP:'₹360 Cr',KA:'₹290 Cr',GJ:'₹260 Cr'},
+  opp:['MN','AR','MZ','LA'],
+  calendar:{Jan:3,Feb:3,Mar:4,Apr:5,May:5,Jun:3,Jul:3,Aug:4,Sep:4,Oct:4,Nov:5,Dec:4},
+  peakPeriods:['IPL on JioCinema (Apr–May): ₹680 Cr','Festive Season (Oct–Nov): ₹520 Cr','5G Launch Beats (Aug–Sep): ₹380 Cr'],
+  campaigns:[
+    {n:'Jio 5G — Desh Ka Naya Josh',med:'TV + Digital + OOH + OTT',dur:'Jan–Jun 2025',budget:'₹420 Cr',agency:'Zenith (Publicis)',live:true},
+    {n:'JioCinema Premium Launch',med:'OTT Masthead + Digital + Social',dur:'Apr–Jun 2025',budget:'₹180 Cr',agency:'Zenith',live:true},
+    {n:'JioFiber Home Broadband',med:'TV + Print + OOH',dur:'Mar–Aug 2025',budget:'₹160 Cr',agency:'Zenith',live:true},
+    {n:'JioPhone Next Campaign',med:'TV + Radio + Retail OOH',dur:'Oct–Dec 2024',budget:'₹140 Cr',agency:'Zenith',live:false},
+    {n:'JioMart Festive Sale',med:'Digital + OTT + TV',dur:'Oct–Nov 2024',budget:'₹200 Cr',agency:'Zenith',live:false},
+  ],
+  agency:{media:'Zenith (Publicis Groupe)',creative:'Publicis Worldwide + Leo Burnett',trading:'Publicis Media Exchange',contact:'media@zenithindia.com'},
+  audience:{
+    primary:'All India — 15–45 Digital-First Users',
+    secondary:'Rural & Semi-Urban Feature Phone Upgraders',
+    sec:'SEC A, B, C, D',
+    gender:'Men 55%, Women 45%',
+    lang:'Hindi 48%, Regional 38%, English 14%',
+    geo:'Pan India — 450M subscribers across all states',
+    affinities:[
+      {ico:'🏏',label:'Cricket & Sports (IPL)',score:94,col:'#9f7aea'},
+      {ico:'🎬',label:'OTT / Web Series',score:90,col:'#4f8ef7'},
+      {ico:'📱',label:'Technology & Gadgets',score:87,col:'#22c98e'},
+      {ico:'🎵',label:'Music / JioSaavn',score:81,col:'#f472b6'},
+      {ico:'🎮',label:'Online Gaming',score:74,col:'#f5a623'},
+      {ico:'📺',label:'News & Current Affairs',score:68,col:'#0fcfdf'},
+    ],
+  },
+  pitchAngle:"Jio is the biggest digital media spender in the telecom category and is deeply invested in the content economy through JioCinema. They prioritize properties that can drive digital subscriber acquisition and 5G adoption. Pitch properties with mass youth appeal, regional language reach, and live event activations. CTV, OTT, and programmatic integrations are a strong fit. For TV, focus on sports and GEC prime time — genres where they run 5G-upgrade messaging.",
+  inventory:['Digital Native Property Co-Sponsorship','OTT Branded Content Integration','Sports Event Technology Partner','CTV Pre-Roll Campaign','Regional Language Content Sponsorship'],
+  dm:['Chief Marketing Officer — Jio','VP Brand Partnerships — Reliance Jio','Head of Sports Marketing — Jio','Group Business Director — Zenith India'],
+  ws:"Jio's Radio spend at 2% is very low relative to their reach ambitions in Tier-2/3 cities. Podcast and audio advertising is a blue ocean for them. Regional language digital (Odia, Bhojpuri, Maithili belts) is under-indexed.",
+  compSpend:[{n:'Jio',sp:3100},{n:'Airtel',sp:1850},{n:'Vi',sp:420},{n:'BSNL',sp:180}],
+},
+};
+
+// ═══════════════════════════════════════════
+// AUTO-GENERATE DATA FOR OTHER BRANDS
+// ═══════════════════════════════════════════
+// Sector-specific intelligence templates
+var SECTOR_INTEL = {
+  FMCG:{
+    tvChannels:['Star Plus','Colors','Zee TV','Sony TV','Sun TV','Star Vijay','Asianet','Jalsha','ETV Telugu','Sony SAB'],
+    tvGenres:['GEC Prime Time','Daily Soaps','Reality TV','Mythological','Movies'],
+    ottPlatforms:['JioCinema','Disney+ Hotstar','Amazon Prime Video','Sony LIV','ZEE5'],
+    ottContent:['Hindi GEC Web Series','Reality Shows','Blockbuster Films','Daily Soaps'],
+    digitalPlatforms:['YouTube','Instagram','Facebook','Google DV360 (Programmatic)','Pinterest'],
+    digitalFormats:['Online Video 55%','Display/Banner 22%','Native & Influencer 15%','Search SEM 8%'],
+    peakPeriods:['Holi (Mar): New launches','IPL (Apr–May): Packaged goods push','Diwali (Oct–Nov): Highest annual spend'],
+    pitchTemplate:function(b,tvch,dch,ottch,inv,ag){
+      return b.n+' is a major '+b.s+' spender with TV-first media planning. They buy heavily in GEC prime time ('+tvch+') and are increasing OTT and digital budgets year-on-year. The best pitch angle is audience quality over reach — demonstrate SEC B/C homemaker/family audience overlap. Premium branded integrations in cookery, lifestyle, or family drama content consistently convert for this category. Festive (Oct–Nov) and summer (Mar–May) are the highest-value windows. Agency contact: '+ag+'.';
+    },
+    inventoryFn:function(b){ return ['GEC Prime Time Brand Sponsorship (8–11pm)','Festive Season Road Block — Full Day Takeover','OTT Hindi Drama Series Pre-Roll Package','Women\'s Reality Show Brand Integration for '+b.n,'Regional Language Network Presenting Sponsorship']; },
+    dmFn:function(b,ag){ return ['VP Marketing – '+b.n,'Group Head – Media, '+ag,'Category Marketing Director – '+b.s+', '+b.n,'Head of Digital & eCommerce – '+b.n]; },
+    wsFn:function(b){ return b.n+' is under-invested in regional language OTT and audio/podcast content. Premium CTV (Connected TV) advertising is a growing blind spot for most FMCG buyers — a targeted pitch with CTV audience proof points could open a new budget line. Northeast India regional media is also largely untapped.'; },
+  },
+  Auto:{
+    tvChannels:['Star Sports','Sony Sports','Star Plus','Colors','Zee TV','CNBC TV18','ET Now','NewsX'],
+    tvGenres:['Live Cricket / Sports','Auto & Lifestyle Shows','GEC Prime Time','Business News'],
+    ottPlatforms:['JioCinema','Disney+ Hotstar','YouTube Premium','Amazon Prime Video'],
+    ottContent:['Live Cricket & Sports','Action & Thriller Films','Auto Review Shows','Tech & Innovation Content'],
+    digitalPlatforms:['YouTube','Google Search','Instagram','Facebook Automotive','Programmatic Display'],
+    digitalFormats:['Video TVC Repurpose 50%','Search/Intent-Based 28%','Display Retargeting 15%','Social 7%'],
+    peakPeriods:['Auto Expo (Jan–Feb): New model launches','Akshaya Tritiya / Gudi Padwa (Mar–Apr): Peak purchase','Festive (Oct–Nov): Highest sales & media push'],
+    pitchTemplate:function(b,tvch,dch,ottch,inv,ag){
+      return b.n+' spends heavily during launch periods and key auto-purchase festivals. The pitch approach is to lead with intent audience — in-market car/bike buyers aged 25–50. TV properties with cricket or sports adjacency perform well for this category. For digital, YouTube test-drive content and Google search campaigns are core buys. OTT pre-roll before action and tech content has strong recall. Agency: '+ag+'. Best timing for approach: Q1 (pre-auto expo) and Q3 (pre-festive planning cycle).';
+    },
+    inventoryFn:function(b){ return ['Live Cricket Match Sponsorship – '+b.n+' Brand Banner','Auto Show Segment Presenting Sponsorship','YouTube Masthead + Pre-Roll Test Drive Package','OTT Action/Thriller Pre-Roll — In-Market Audience Targeting','New Model Launch Digital Property Takeover']; },
+    dmFn:function(b,ag){ return ['Head of Marketing – '+b.n+' India','Group Head – Auto Vertical, '+ag,'Media Planning Manager – '+b.n,'Director – Brand & Communications, '+b.n]; },
+    wsFn:function(b){ return b.n+' typically concentrates spend in metro cities and misses aspirational Tier-2 auto markets (Jaipur, Lucknow, Coimbatore, Surat, Nagpur). Regional language sports coverage and local FM radio in these markets is an underdeveloped opportunity. Podcast automotive content is also a new white space in this category.'; },
+  },
+  BFSI:{
+    tvChannels:['NDTV','Republic TV','News18','CNBC TV18','ET Now','Zee Business','Star Sports','Colors'],
+    tvGenres:['News & Business News','Live Cricket / Sports','GEC Prime Time','Financial News Prime Time'],
+    ottPlatforms:['JioCinema','Disney+ Hotstar','Amazon Prime Video','Sony LIV'],
+    ottContent:['Business Documentaries','Cricket & Sports','Thriller / Drama Series'],
+    digitalPlatforms:['Google Search','YouTube','LinkedIn','Facebook','Programmatic','Email Marketing'],
+    digitalFormats:['Search/Performance 40%','Display/Programmatic 28%','Video 20%','Social 12%'],
+    peakPeriods:['Tax Season (Jan–Mar): Insurance & investment push','IPL (Apr–May): Brand awareness','Year End (Dec): Renewal & new product cycles'],
+    pitchTemplate:function(b,tvch,dch,ottch,inv,ag){
+      return b.n+' is a high-frequency BFSI advertiser with a dual objective: brand building (TV, OTT) and performance/lead generation (digital). News channels ('+tvch+') are a core buy for credibility and premium audience reach. Digital search and programmatic are critical for lead acquisition. The strongest pitch is a contextual news environment sponsorship tied to budget season, tax planning, or market events. Key differentiator: audience premium index (SEC A, working professionals aged 28–50). Agency: '+ag+'.';
+    },
+    inventoryFn:function(b){ return ['Business News Channel Prime Time Sponsorship – '+b.n,'Budget Day Special Coverage Presenting Sponsor','IPL Financial Services Vertical Co-Sponsorship','Programmatic B2B LinkedIn + Digital News Bundle','OTT Financial Thriller / Drama Pre-Roll Package']; },
+    dmFn:function(b,ag){ return ['CMO – '+b.n,'Head of Brand & Media – '+b.n,'VP Marketing (Retail / Digital) – '+b.n,'Group Head – BFSI Vertical, '+ag]; },
+    wsFn:function(b){ return b.n+' under-invests in regional language media despite significant customer bases in Hindi and South Indian markets. Tier-2 financial inclusion messaging in vernacular OTT and regional news channels is an underdeveloped pitch angle. Audio/podcast personal finance content is also a clear gap across the BFSI category.'; },
+  },
+  Telecom:{
+    tvChannels:['Star Sports','Star Plus','News18','Republic TV','Colors','Zee TV','Sun TV','Vijay TV'],
+    tvGenres:['Live Cricket / Sports','GEC Prime Time','News','Regional GEC'],
+    ottPlatforms:['JioCinema','Disney+ Hotstar','Amazon Prime Video','Sony LIV','YouTube'],
+    ottContent:['Live Cricket','Hindi Web Series','Reality & Talent Shows','Regional OTT Content'],
+    digitalPlatforms:['YouTube','Instagram','Google Search','Programmatic','Twitter/X'],
+    digitalFormats:['Video 52%','Programmatic Display 26%','Search SEM 15%','Social 7%'],
+    peakPeriods:['5G Launch Beats (Ongoing)','IPL (Apr–May): Subscriber acquisition','Festive (Oct–Nov): Device & plan upgrades'],
+    pitchTemplate:function(b,tvch,dch,ottch,inv,ag){
+      return b.n+' uses media primarily for subscriber acquisition, ARPU upgrades, and new product/plan launches. Live sports is their #1 investment. The best pitch angle ties your inventory to a subscriber-growth narrative — especially for 5G plans, broadband, or OTT bundles. Mass reach properties (cricket, GEC) with strong Tier-2 penetration align with their expansion priorities. For digital, programmatic video with intent/location targeting for network coverage areas converts well. Agency: '+ag+'.';
+    },
+    inventoryFn:function(b){ return ['Live Cricket Co-Presenting Sponsorship – '+b.n+' 5G Branding','GEC Prime Time Technology Adjacency Spots','Regional Language OTT Pre-Roll — Tier 2 Audience','Programmatic Video — 5G Coverage Zone Geo-Targeting','Year-Round Sports Property Naming Rights Pitch']; },
+    dmFn:function(b,ag){ return ['CMO – '+b.n,'VP Brand Partnerships – '+b.n,'Head of Performance Media – '+b.n,'Group Head – Telecom Vertical, '+ag]; },
+    wsFn:function(b){ return b.n+' has limited audio investment relative to its mass market reach ambitions. Regional FM radio in Tier-2/3 telecom markets (Kanpur, Patna, Indore, Bhubaneswar) is a high-ROI untapped channel. Podcast integration for tech-savvy 20–35 urban subscribers is also an underdeveloped format.'; },
+  },
+  EdTech:{
+    tvChannels:['Star Plus','Colors','Zee TV','NDTV','Republic','DD National','Sony TV'],
+    tvGenres:['GEC Family Prime Time','News (Parental Audience)','Reality / Talent Shows','Infotainment'],
+    ottPlatforms:['Disney+ Hotstar','Amazon Prime Video','JioCinema','Sony LIV'],
+    ottContent:['Family Drama Web Series','Children\'s Content','Educational Documentaries'],
+    digitalPlatforms:['YouTube','Google Search','Instagram','Facebook (Parental TG)','Programmatic'],
+    digitalFormats:['Video (Long & Short Form) 58%','Search/Intent (Exam keywords) 25%','Display 12%','Social 5%'],
+    peakPeriods:['Board Exam Season (Jan–Mar): Highest spend period','School Admissions (Apr–Jun)','New Academic Year (Jul–Aug)'],
+    pitchTemplate:function(b,tvch,dch,ottch,inv,ag){
+      return b.n+' targets both students (18–25) and parents (30–50) with different messages. Board exam and admission seasons (Jan–Jun) are the highest-value media windows. GEC family prime time and YouTube educational content are the primary TV and digital buys. The best pitch leads with the parent audience — aspirational family content, parenting shows, and news adjacency. Performance digital (search) is a large portion of the budget for lead generation. Agency: '+ag+'.';
+    },
+    inventoryFn:function(b){ return ['GEC Family Prime Time Co-Sponsorship – '+b.n,'Board Exam Season News Ticker & Scroll Branding','YouTube Educational Content Pre-Roll Bundle','Parent-Focused Reality / Talent Show Integration','School Admission Season Digital + Print Combo Package']; },
+    dmFn:function(b,ag){ return ['VP Marketing – '+b.n,'Head of Performance & Growth – '+b.n,'Brand Manager (Student Segment) – '+b.n,'Group Head – EdTech, '+ag]; },
+    wsFn:function(b){ return b.n+' is concentrated in Hindi-medium and English markets. Vernacular language content in South India (Telugu, Tamil, Kannada) is underpenetrated for EdTech. Regional language YouTube channels and OTT parental content are high-value gaps. Tier-2 city BTL and hyperlocal digital is also largely underdeveloped.'; },
+  },
+  'E-Com':{
+    tvChannels:['Star Plus','Colors','Star Sports','Zee TV','Sony TV','Colors Cineplex','Star Gold'],
+    tvGenres:['GEC Prime Time','Live Cricket','Movies','Reality / Fashion Shows'],
+    ottPlatforms:['JioCinema','Disney+ Hotstar','Amazon Prime Video','Sony LIV','MX Player'],
+    ottContent:['Fashion & Lifestyle Web Series','Live Cricket','Reality Shows','Thriller Drama'],
+    digitalPlatforms:['YouTube','Instagram','Facebook','Google Shopping','Programmatic','Influencer Platforms'],
+    digitalFormats:['Social Video / Reels 45%','Programmatic + Retargeting 28%','Influencer 15%','Search Shopping 12%'],
+    peakPeriods:['Big Sale Events (Jan, Jul): ₹ peak spend windows','Festive Season (Oct–Nov): Highest annual spend','Fashion Weeks (Feb, Aug): Nykaa/Myntra activations'],
+    pitchTemplate:function(b,tvch,dch,ottch,inv,ag){
+      return b.n+' is one of the fastest-growing media spenders in India, with massive peak spends around sale events and the festive season. Social video (Reels/Shorts) and influencer content are core pillars. The strongest pitch angle is a contextual fashion, lifestyle, or entertainment content integration that drives discovery behaviour. For TV, GEC prime time adjacency and cricket live reach are key purchase triggers. Pitch a full-funnel property — awareness (TV/OTT) + conversion (digital retargeting). Agency: '+ag+'.';
+    },
+    inventoryFn:function(b){ return ['Festive Season Mega Sale TV Road Block – '+b.n,'Fashion/Lifestyle OTT Web Series Brand Integration','Instagram + YouTube Influencer Bundle Package','GEC Reality Show Co-Presenting Sponsorship','Sale Event Social Media Trend Takeover']; },
+    dmFn:function(b,ag){ return ['CMO – '+b.n+' India','Head of Brand Marketing – '+b.n,'VP Performance & Growth – '+b.n,'Group Head – E-Commerce, '+ag]; },
+    wsFn:function(b){ return b.n+' focuses heavily on metro and Tier-1 cities. Tier-2 and Tier-3 regional language digital inventory — regional YouTube, regional OTT, and vernacular social media — is significantly under-invested relative to the growing user base from these markets. Regional TV (Bhojpuri, Odia, Rajasthani channels) is a largely untapped reach channel for value-conscious buyers.'; },
+  },
+  'F&B':{
+    tvChannels:['Star Plus','Colors','Zee TV','Sony TV','Star Sports','Sun TV','Vijay TV','Star Gold'],
+    tvGenres:['GEC Prime Time','Live Cricket','Movies','Food & Lifestyle Shows','Reality TV'],
+    ottPlatforms:['JioCinema','Disney+ Hotstar','Amazon Prime Video','Sony LIV'],
+    ottContent:['Food & Lifestyle Web Series','Live Cricket','Hindi Films','Family Drama'],
+    digitalPlatforms:['YouTube','Instagram','Facebook','Programmatic','Swiggy/Zomato Ads'],
+    digitalFormats:['Video (Brand Films) 52%','Social/Influencer 28%','Programmatic 12%','App-Based (Food Delivery) 8%'],
+    peakPeriods:['Summer (Mar–Jun): Beverages, packaged snacks peak','IPL (Apr–May): Beverage + snack sponsorship','Diwali (Oct–Nov): Gifting & premium SKU push'],
+    pitchTemplate:function(b,tvch,dch,ottch,inv,ag){
+      return b.n+' is a high-frequency advertiser with strong TV and digital presence during summer, IPL, and festive seasons. Food & beverage brands seek contextual adjacency — cricket moments, snacking occasions, and social occasions. The best pitch ties your inventory to consumption contexts: live cricket, family GEC prime time, or food/cookery content. For OTT, content with high binge-watching behavior (web series, movies) creates natural snacking/consumption adjacency. Agency: '+ag+'.';
+    },
+    inventoryFn:function(b){ return ['Live Cricket Match — '+b.n+' Drink/Snack Break Sponsorship','GEC Prime Time Family Drama Co-Sponsorship','Summer Season Digital Video Bundle (Apr–Jun)','Food Delivery Platform In-App Advertising Package','Festive OTT Film Pre-Roll — Premium Format']; },
+    dmFn:function(b,ag){ return ['VP Marketing – '+b.n+' India','Head of Brand & Communication – '+b.n,'Shopper Marketing Manager – '+b.n,'Group Head – FMCG/F&B, '+ag]; },
+    wsFn:function(b){ return b.n+' typically concentrates outdoor advertising in metro markets and misses high-consumption Tier-2 cities (Surat, Patna, Varanasi, Nagpur, Coimbatore) where packaged F&B growth is fastest. Regional language YouTube food content and regional TV cookery/reality shows are underdeveloped investment areas.'; },
+  },
+  Health:{
+    tvChannels:['Star Plus','Zee TV','Colors','Sony TV','NDTV','India TV','DD National','News18'],
+    tvGenres:['GEC Morning & Afternoon','News Prime Time','Health & Wellness Shows','Mythological / Devotional'],
+    ottPlatforms:['JioCinema','Disney+ Hotstar','Amazon Prime Video','Sony LIV'],
+    ottContent:['Health & Wellness Documentaries','Family Drama Web Series','News Content'],
+    digitalPlatforms:['Google Search','YouTube','Facebook','Programmatic','Health Apps (Practo/1mg)'],
+    digitalFormats:['Search/Intent 42%','Video (Patient Stories) 28%','Display 18%','Health Platform Ads 12%'],
+    peakPeriods:['New Year Health Resolutions (Jan)','Pre-Monsoon Health Campaign (May–Jun)','World Health Day (Apr) + Diwali (Oct–Nov)'],
+    pitchTemplate:function(b,tvch,dch,ottch,inv,ag){
+      return b.n+' targets health-conscious consumers and caregivers (women 30–55) alongside doctors and medical professionals. Morning GEC slots (7–10am) and news-adjacent programming are the highest value TV windows — these reach health-aware audiences and working professionals. Digital search is critical for condition-specific queries. OTT branded content in health/wellness genres builds credibility. The pitch should emphasize audience quality and contextual relevance over raw reach. Agency: '+ag+'.';
+    },
+    inventoryFn:function(b){ return ['Morning GEC Time Belt Presenting Sponsor – '+b.n,'Health & Wellness OTT Documentary Branded Content','Medical/Health News Sponsorship Package','Google Search Health Keywords Programmatic Bundle','World Health Day Multi-Platform Campaign Package']; },
+    dmFn:function(b,ag){ return ['VP Marketing & Brand – '+b.n,'Head of Consumer Marketing – '+b.n,'Medical Affairs & PR Director – '+b.n,'Group Head – Health & Pharma, '+ag]; },
+    wsFn:function(b){ return b.n+' is under-invested in digital health communities and patient-focused platforms (Practo, 1mg, PharmEasy). Regional language content targeting Tier-2 caregivers (Hindi, Telugu, Tamil) is a significant gap. Podcast and audio content on health & wellness topics is an emerging format this category has barely entered.'; },
+  },
+  Sports:{
+    tvChannels:['Star Sports','Sony Sports','DD Sports','Colors Cineplex','Star Plus','Republic Bharat'],
+    tvGenres:['Live Cricket / Sports','Sports News & Analysis','Post-Match Studios','Sports Reality Shows'],
+    ottPlatforms:['JioCinema','Disney+ Hotstar','Sony LIV','YouTube Sports'],
+    ottContent:['Live Cricket & Sports','Sports Documentaries','Match Highlights','Esports Coverage'],
+    digitalPlatforms:['YouTube','Instagram','Twitter/X','Programmatic','App-Install Networks'],
+    digitalFormats:['Video Ads 60%','Social / Sports Moments 25%','App Install/Performance 15%'],
+    peakPeriods:['IPL Season (Apr–May): Highest annual spend by far','T20 World Cup / ICC Events','PKL / ISL Season (Sep–Mar)'],
+    pitchTemplate:function(b,tvch,dch,ottch,inv,ag){
+      return b.n+' is a live sports specialist — cricket is the #1 media buy and they activate heavily across live match inventory, studio shows, and digital social moments. The pitch should be cricket-first, sports-adjacent. For non-cricket properties (football, kabaddi, esports), position them as category growth plays aligned with '+b.n+'\'s stated expansion strategy. Male audience 18–34 in Tier-1/2 cities with gaming/sports affinity is their bullseye. Moment-based digital (live score updates, match result posts) also converts well. Agency: '+ag+'.';
+    },
+    inventoryFn:function(b){ return ['Live Cricket Match Day Co-Presenting Sponsorship – '+b.n,'Sports Studio Show Presenting Sponsor (Pre/Post Match)','PKL / ISL Fantasy Sports Branded Integration','OTT Live Sports Pre-Roll + Pause Ad Package','Cricket Social Moments Real-Time Digital Bundle']; },
+    dmFn:function(b,ag){ return ['CMO – '+b.n,'VP Brand & Partnerships – '+b.n,'Head of Sports Acquisitions – '+b.n,'Group Head – Sports / Gaming Vertical, '+ag]; },
+    wsFn:function(b){ return b.n+' is almost entirely absent from audio, print, and regional language OTT sports content. Hindi sports commentary podcasts and regional language cricket coverage (Tamil, Telugu, Kannada) have rapidly growing audiences that fantasy sports brands are not yet monetising. Northeast India is a structural gap across the entire fantasy sports category.'; },
+  },
+  Luxury:{
+    tvChannels:['Star World','Star Movies','HBO','Colors Infinity','Zee Café','Star Sports (Premium)'],
+    tvGenres:['English Entertainment','Premium Movies','International Sports','Lifestyle & Fashion Shows'],
+    ottPlatforms:['Netflix (Branded Content)','Amazon Prime Video','JioCinema Premium','Disney+ Hotstar Premium'],
+    ottContent:['International Drama & Films','Lifestyle & Fashion Documentaries','Premium Sports Events'],
+    digitalPlatforms:['Instagram','YouTube','Google Display Network','Pinterest','LinkedIn'],
+    digitalFormats:['Instagram/Social Video 42%','Premium Programmatic Display 30%','Influencer/Creator 20%','Search 8%'],
+    peakPeriods:['Wedding Season (Nov–Feb): Jewellery & fashion peak','Festive (Oct–Nov): Gifting & premium purchases','Sports Events (IPL/FIFA): Sneakers & lifestyle brands'],
+    pitchTemplate:function(b,tvch,dch,ottch,inv,ag){
+      return b.n+' seeks premium, aspirational media environments — contextual brand safety is a higher priority than raw reach. Premium English entertainment channels, international sports, and Instagram are the core media properties. OTT branded content with lifestyle themes converts better than standard pre-roll for this category. The pitch should emphasise audience quality (SEC A, household income 15L+, urban), brand-safe premium environment, and integration formats that preserve the brand\'s premium positioning. Agency: '+ag+'.';
+    },
+    inventoryFn:function(b){ return ['Premium English Entertainment Channel Brand Partnership – '+b.n,'Instagram / YouTube Creator Series – Branded Fashion Content','International Sports Event Premium Digital Package','OTT Lifestyle / Fashion Documentary Branded Content','Festive Season Luxury Print + Digital Premium Combo']; },
+    dmFn:function(b,ag){ return ['VP Marketing & Brand – '+b.n+' India','Head of Digital & E-Commerce – '+b.n,'Creative & Brand Director – '+b.n,'Group Head – Luxury & Lifestyle, '+ag]; },
+    wsFn:function(b){ return b.n+' is concentrated in metro cities and Tier-1 digital channels. Emerging premium markets in Tier-2 cities (Surat, Ahmedabad, Jaipur, Chandigarh, Kochi) with rising disposable incomes are underdeveloped. Regional language YouTube and regional lifestyle OTT content is also a clear gap for reaching aspirational Tier-2 consumers who are the fastest-growing luxury buyers.'; },
+  },
+};
+
+function gen(brand){
+  var c0=brand.id.charCodeAt(0)||72, cN=brand.id.charCodeAt(brand.id.length-1)||76;
+  var seed=(c0*17+cN*11)%97;
+  function rn(lo,hi){return lo+((seed*7+c0*3)%(hi-lo+1));}
+
+  var tmpl = SECTOR_INTEL[brand.s] || SECTOR_INTEL['FMCG'];
+  var agNames = ['Mindshare (WPP)','Madison World','Zenith (Publicis)','OMD (Omnicom)','Initiative (IPG)'];
+  var creativeNames = ['Ogilvy India','Leo Burnett','McCann Worldgroup','BBDO India','DDB Mudra'];
+  var agName = agNames[seed%5];
+  var creativeName = creativeNames[(seed+2)%5];
+
+  var totSpend=rn(200,3800);
+  var spendStr=totSpend>999?'₹'+(totSpend/1000).toFixed(1)+'K Cr':'₹'+totSpend+' Cr';
+  var g=rn(0,38)-(seed%10); var gStr=g>=0?'+'+g+'.'+(seed%9)+'%':g+'.'+(seed%9)+'%';
+
+  var tvP=rn(24,52), digP=rn(18,36), ottP=rn(7,18);
+  var remaining=100-tvP-digP-ottP;
+  var prP=Math.max(2,Math.floor(remaining*0.3));
+  var oohP=Math.max(2,Math.floor(remaining*0.38));
+  var radP=Math.max(1,Math.floor(remaining*0.18));
+  var cinP=Math.max(0,remaining-prP-oohP-radP);
+  var mix={TV:tvP,Digital:digP,OTT:ottP,Print:prP,OOH:oohP,Radio:radP,Cinema:cinP};
+
+  var spTrend=Array.from({length:12},function(_,i){return Math.max(10,Math.round((totSpend/12)*(0.55+Math.random()*0.9)));});
+  var si={};
+  var codes=['MH','DL','KA','TN','GJ','UP','RJ','WB','AP','TG','PB','HR','MP','KL','BR','OD','CG','GA','HP','UK'];
+  codes.forEach(function(s,i){si[s]=Math.max(0,5-Math.floor(i/4)+((seed+i)%3)-1);});
+
+  // Fix: properly slice arrays instead of broken indexing
+  var tvChannels = tmpl.tvChannels.slice(0, 4 + (seed % 4));
+  var tvGenres   = tmpl.tvGenres.slice(0, 2 + (seed % 3));
+  var ottPlats   = tmpl.ottPlatforms.slice(0, 3 + (seed % 2));
+  var ottContent = tmpl.ottContent.slice(0, 3 + (seed % 2));
+  var digPlats   = tmpl.digitalPlatforms.slice(0, 4 + (seed % 2));
+  var digFmts    = tmpl.digitalFormats.slice(0, 3);
+
+  var affinities=[
+    {ico:'📺',label:'GEC / Drama',score:rn(45,95),col:'#4f8ef7'},
+    {ico:'🏏',label:'Cricket / IPL',score:rn(50,98),col:'#22c98e'},
+    {ico:'🎬',label:'Movies / Films',score:rn(55,92),col:'#9f7aea'},
+    {ico:'📰',label:'News Content',score:rn(40,85),col:'#0fcfdf'},
+    {ico:'🎵',label:'Music / Reality',score:rn(45,88),col:'#f472b6'},
+    {ico:'📱',label:'Digital / Social',score:rn(50,95),col:'#f5a623'},
+  ];
+
+  var peers=BRANDS.filter(function(b){return b.s===brand.s&&b.id!==brand.id;}).slice(0,3).map(function(b){return b.n;});
+  var compSpend=[{n:brand.n,sp:totSpend}];
+  peers.forEach(function(p){compSpend.push({n:p,sp:Math.round(totSpend*(0.25+Math.random()*0.75))});});
+
+  var campList=[
+    {n:brand.n+' National Brand Campaign FY26',med:'TV + Digital + OTT',dur:'Jan–Jun 2025',budget:'₹'+rn(40,180)+' Cr',agency:agName.split(' ')[0],live:true},
+    {n:brand.n+' Festive Season 2024',med:'TV + OTT + OOH',dur:'Oct–Nov 2024',budget:'₹'+rn(30,140)+' Cr',agency:agName.split(' ')[0],live:false},
+    {n:brand.n+' '+tmpl.peakPeriods[0].split('(')[0].trim()+' Campaign',med:'Digital + OTT',dur:tmpl.peakPeriods[0].match(/\(([^)]+)\)/)?tmpl.peakPeriods[0].match(/\(([^)]+)\)/)[1]+' 2025':'Apr–Jun 2025',budget:'₹'+rn(20,80)+' Cr',agency:agName.split(' ')[0],live:(seed%3===0)},
+  ];
+
+  var calMap={Jan:rn(2,4),Feb:rn(2,4),Mar:rn(3,5),Apr:rn(3,5),May:rn(3,5),Jun:rn(2,4),Jul:rn(2,4),Aug:rn(2,4),Sep:rn(3,5),Oct:rn(4,5),Nov:rn(4,5),Dec:rn(3,5)};
+
+  var genInv  = tmpl.inventoryFn(brand);
+  var genDM   = tmpl.dmFn(brand, agName.split(' ')[0]);
+  var genWS   = tmpl.wsFn(brand);
+  var genPitch= tmpl.pitchTemplate(brand, tvChannels.slice(0,3).join(', '), digPlats.slice(0,3).join(', '), ottPlats.slice(0,3).join(', '), genInv[0], agName.split(' ')[0]);
+
+  return{
+    totalSpend:spendStr, spendG:gStr,
+    sov:rn(8,52)+'.'+(seed%9)+'%', sov_label:brand.s+' category',
+    activeCampaigns:rn(2,8),
+    mediaMix:mix, spendTrend:spTrend,
+    tv:{
+      spend:'₹'+Math.round(totSpend*tvP/100)+' Cr', pct:tvP+'%',
+      channels:tvChannels,
+      genres:tvGenres,
+      dayparts:['Prime Time 8–11pm ('+(45+seed%20)+'%)','Morning 7–9am ('+(15+seed%10)+'%)','Afternoon 12–3pm ('+(15+seed%8)+'%)'],
+      fct:rn(2000,7500)+' FCT sec/week', grp:rn(800,2600)+' GRPs/month', reach:rn(40,180)+'M viewers'
+    },
+    digital:{
+      spend:'₹'+Math.round(totSpend*digP/100)+' Cr', pct:digP+'%',
+      platforms:digPlats,
+      formats:digFmts,
+      targetAge:['18–35','18–44','25–45','22–40'][seed%4],
+      devices:'Mobile '+(68+seed%18)+'%, Desktop '+(32-seed%18)+'%'
+    },
+    ott:{
+      spend:'₹'+Math.round(totSpend*ottP/100)+' Cr', pct:ottP+'%',
+      platforms:ottPlats,
+      contentPref:ottContent,
+      adFormats:['Pre-Roll 15s/30s','Mid-Roll','Branded Content']
+    },
+    print:{
+      spend:'₹'+Math.round(totSpend*prP/100)+' Cr', pct:prP+'%',
+      pubs:['Times of India','Hindustan Times','Dainik Bhaskar','Dainik Jagran'].slice(0,2+(seed%3)),
+      formats:['Full Page Color','Half Page','Strip Ads']
+    },
+    ooh:{spend:'₹'+Math.round(totSpend*oohP/100)+' Cr',pct:oohP+'%',markets:['Mumbai','Delhi','Bengaluru','Hyderabad','Chennai'].slice(0,3+(seed%3))},
+    radio:{spend:'₹'+Math.round(totSpend*radP/100)+' Cr',pct:radP+'%',stations:['Radio Mirchi','Red FM','Big FM'],cities:'Top '+(15+seed%10)+' cities'},
+    si:si,
+    stateMedia:{MH:'TV+Digital+OTT',DL:'TV+Digital+OOH',TN:'TV+Print',UP:'TV+Radio+OOH'},
+    stateSpend:{MH:'₹'+rn(80,420)+' Cr',DL:'₹'+rn(60,350)+' Cr',KA:'₹'+rn(50,270)+' Cr'},
+    opp:['AR','MN','MZ','LA','HP'],
+    calendar:calMap,
+    peakPeriods:tmpl.peakPeriods,
+    campaigns:campList,
+    agency:{media:agName,creative:creativeName,trading:'GroupM Nexus',contact:'media.planning@'+agName.split(' ')[0].toLowerCase()+'.com'},
+    audience:{
+      primary:['Men 18–35 Urban','Women 25–44 Homemakers','Youth 15–28','Adults 30–50'][seed%4],
+      secondary:['Upwardly Mobile Tier-2','Digital Natives 18–24','High-Income HH','Value-Conscious Buyers'][seed%4],
+      sec:['SEC A, B','SEC B, C','SEC A, B, C','SEC C, D'][seed%4],
+      gender:['Men 55%, Women 45%','Women 60%, Men 40%','Men 52%, Women 48%','Equal Split'][seed%4],
+      lang:'Hindi 45%, Regional 38%, English 17%',
+      geo:'Pan India — Tier 1 to Tier 3 cities',
+      affinities:affinities,
+    },
+    pitchAngle:genPitch,
+    inventory:genInv,
+    dm:genDM,
+    ws:genWS,
+    compSpend:compSpend,
+  };
+}
+function getD(id){
+  if(RICH[id]) return RICH[id];
+  var b=BRANDS.find(function(x){return x.id===id;});
+  return b?gen(b):null;
+}
+
+// ═══════════════════════════════════════════
+// SVG CHART FUNCTIONS
+// ═══════════════════════════════════════════
+function svgLine(data,color,h){
+  h=h||70; var w=340;
+  var mn=Math.min.apply(null,data),mx=Math.max.apply(null,data),rng=mx-mn||1;
+  var pad=6;
+  var pts=data.map(function(v,i){
+    return (pad+(i/(data.length-1))*(w-pad*2))+','+(h-pad-((v-mn)/rng)*(h-pad*2));
+  });
+  var area='M'+pts[0]+' L'+pts.slice(1).join(' L')+' L'+(w-pad)+','+(h-pad)+' L'+pad+','+(h-pad)+' Z';
+  var gid='g'+Math.random().toString(36).slice(2,6);
+  return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" style="width:100%;height:'+h+'px">'+
+    '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0%" stop-color="'+color+'" stop-opacity="0.4"/>'+
+    '<stop offset="100%" stop-color="'+color+'" stop-opacity="0.03"/></linearGradient></defs>'+
+    '<path d="'+area+'" fill="url(#'+gid+')"/>'+
+    '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+    '<circle cx="'+pts[pts.length-1].split(',')[0]+'" cy="'+pts[pts.length-1].split(',')[1]+'" r="3.5" fill="'+color+'"/>'+
+  '</svg>';
+}
+function svgBar(data,labels,color,h){
+  h=h||90; var w=380,pad=18;
+  var mx=Math.max.apply(null,data)*1.1||1;
+  var bw=Math.floor((w-pad*2)/data.length)-4;
+  var bars=data.map(function(v,i){
+    var x=pad+i*((w-pad*2)/data.length)+2;
+    var bh=Math.max(2,(v/mx)*(h-pad*2));
+    var y=h-pad-bh;
+    return '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+color+'99"/>'+
+           '<text x="'+(x+bw/2)+'" y="'+(h-4)+'" text-anchor="middle" fill="#4a5580" font-size="8">'+labels[i]+'</text>';
+  }).join('');
+  return '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:'+h+'px">'+
+    '<line x1="'+pad+'" y1="'+(h-pad)+'" x2="'+(w-pad)+'" y2="'+(h-pad)+'" stroke="#18224a"/>'+bars+'</svg>';
+}
+function svgDonut(labels,vals,colors){
+  var total=vals.reduce(function(a,b){return a+b;},0);
+  var cx=70,cy=70,R=55,r=34,startA=-Math.PI/2;
+  var slices=vals.map(function(v,i){
+    var sweep=(v/total)*2*Math.PI;
+    var x1=cx+R*Math.cos(startA),y1=cy+R*Math.sin(startA);
+    startA+=sweep;
+    var x2=cx+R*Math.cos(startA),y2=cy+R*Math.sin(startA);
+    var ix1=cx+r*Math.cos(startA-sweep),iy1=cy+r*Math.sin(startA-sweep);
+    var ix2=cx+r*Math.cos(startA),iy2=cy+r*Math.sin(startA);
+    var lg=sweep>Math.PI?1:0;
+    return '<path d="M'+x1+','+y1+' A'+R+','+R+' 0 '+lg+',1 '+x2+','+y2+' L'+ix2+','+iy2+' A'+r+','+r+' 0 '+lg+',0 '+ix1+','+iy1+' Z" fill="'+colors[i]+'"/>';
+  }).join('');
+  var leg=labels.map(function(l,i){
+    return '<div style="display:flex;align-items:center;gap:5px;font-size:10px;color:#9eaad6;margin-bottom:4px">'+
+      '<div style="width:8px;height:8px;border-radius:2px;background:'+colors[i]+';flex-shrink:0"></div>'+
+      '<span>'+l+': <b style="color:#eef2ff">'+vals[i]+'%</b></span></div>';
+  }).join('');
+  return '<div style="display:flex;align-items:center;gap:12px">'+
+    '<svg viewBox="0 0 140 140" style="width:120px;height:120px;flex-shrink:0">'+slices+'</svg>'+
+    '<div>'+leg+'</div></div>';
+}
+var MO=['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May'];
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+var CUR=null, CTAB='ov';
+
+// ═══════════════════════════════════════════
+// RENDER SIDEBAR
+// ═══════════════════════════════════════════
+function renderList(sector,search){
+  sector=sector||'all'; search=(search||'').toLowerCase();
+  var secs=[...new Set(BRANDS.map(function(b){return b.s;}))];
+  var html='';
+  secs.forEach(function(sec){
+    if(sector!=='all'&&!sec.toLowerCase().includes(sector.toLowerCase())&&sector!==sec) return;
+    var list=BRANDS.filter(function(b){return b.s===sec&&(!search||b.n.toLowerCase().includes(search));});
+    if(!list.length) return;
+    var col=SC[sec]||'#4f8ef7';
+    html+='<div class="slabel">'+sec+'</div>';
+    list.forEach(function(b){
+      var on=CUR&&CUR.id===b.id?' on':'';
+      var ini=b.n.split(' ').map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
+      html+='<div class="bi'+on+'" onclick="pickBrand(\''+b.id+'\')">'+
+        '<div class="bico" style="background:'+col+'18;border:1px solid '+col+'44;color:'+col+'">'+ini+'</div>'+
+        '<div class="binfo"><div class="bname">'+b.n+'</div><div class="bsec">'+b.s+' · Advertiser</div></div>'+
+        '<div class="bsig sig-'+b.sig+'"></div></div>';
+    });
+  });
+  document.getElementById('blist').innerHTML=html||'<div style="padding:18px;text-align:center;font-size:11px;color:var(--t3)">No advertisers found</div>';
+}
+
+// ═══════════════════════════════════════════
+// PICK BRAND
+// ═══════════════════════════════════════════
+function pickBrand(id){
+  CUR=BRANDS.find(function(b){return b.id===id;});
+  if(!CUR) return;
+  renderList(document.querySelector('.sfc.on')?.dataset?.s||'all', document.getElementById('srch').value);
+  renderHero();
+  document.getElementById('tabs').style.display='flex';
+  goTab('ov');
+}
+
+// ═══════════════════════════════════════════
+// HERO
+// ═══════════════════════════════════════════
+function renderHero(){
+  if(!CUR) return;
+  var d=getD(CUR.id), col=SC[CUR.s]||'#4f8ef7';
+  var ini=CUR.n.split(' ').map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
+  var pos=d.spendG.charAt(0)==='+';
+  document.getElementById('bhero').innerHTML=
+    '<div class="bhero-logo" style="background:linear-gradient(135deg,'+col+','+col+'88)">'+ini+'</div>'+
+    '<div class="bhero-info">'+
+      '<div class="bhero-name">'+CUR.n+'</div>'+
+      '<div class="bhero-tag">'+CUR.tag+'</div>'+
+      '<div class="hmeta">'+
+        '<div class="hmc">Total Ad Spend <span>'+d.totalSpend+'</span></div>'+
+        '<div class="hmc">YoY Growth <span style="color:'+(pos?'var(--grn)':'var(--red)')+'">'+d.spendG+'</span></div>'+
+        '<div class="hmc">Share of Voice <span>'+d.sov+'</span></div>'+
+        '<div class="hmc">Active Campaigns <span>'+d.activeCampaigns+'</span></div>'+
+        '<div class="hmc">Media Agency <span>'+d.agency.media.split(' ')[0]+'</span></div>'+
+        '<div class="hmc"><span class="ldot"></span><span>Live Intel</span></div>'+
+      '</div>'+
+    '</div>'+
+    '<div style="display:flex;gap:7px;flex-shrink:0;margin-top:4px">'+
+      '<button class="hbtn hbtn-p" onclick="window.print()">&#8595; Export PDF</button>'+
+      '<button class="hbtn hbtn-g" onclick="goTab(\'pb\')">&#128203; Pitch Brief</button>'+
+    '</div>';
+}
+
+// ═══════════════════════════════════════════
+// TAB
+// ═══════════════════════════════════════════
+function goTab(t){
+  CTAB=t;
+  document.querySelectorAll('.tb').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t);});
+  renderTab(t);
+}
+function renderTab(t){
+  if(!CUR) return;
+  var d=getD(CUR.id);
+  if(t==='ov') renderOV(d);
+  else if(t==='in') renderIN(d);
+  else if(t==='mx') renderMX(d);
+  else if(t==='cp') renderCP(d);
+  else if(t==='au') renderAU(d);
+  else if(t==='pb') renderPB(d);
+  else if(t==='ci') renderCI(d);
+}
+
+// ═══════════════════════════════════════════
+// PANEL: AD SPEND OVERVIEW
+// ═══════════════════════════════════════════
+function renderOV(d){
+  var col=SC[CUR.s]||'#4f8ef7';
+  var pos=d.spendG.charAt(0)==='+';
+  // Build mix bar HTML
+  var mixBar='<div class="mix-bar">';
+  var mixLeg='<div class="mix-legend">';
+  Object.entries(d.mediaMix).forEach(function(e){
+    var mc=MC[e[0]]||'#4f8ef7';
+    mixBar+='<div class="mix-seg" style="flex:'+e[1]+';background:'+mc+'" title="'+e[0]+': '+e[1]+'%">'+
+      (e[1]>7?e[1]+'%':'')+'</div>';
+    mixLeg+='<div class="ml-item"><div class="ml-dot" style="background:'+mc+'"></div>'+e[0]+' '+e[1]+'%</div>';
+  });
+  mixBar+='</div>'; mixLeg+='</div>';
+  // Top spend comparison
+  var maxSp=Math.max.apply(null,d.compSpend.map(function(c){return c.sp;}));
+  document.getElementById('p-ov').innerHTML=
+  '<div class="g4" style="margin-bottom:13px">'+
+    kpi('Total Ad Spend',d.totalSpend,'Annual India Media Investment',d.spendG,pos)+
+    kpi('Share of Voice',d.sov,'in '+d.sov_label,d.activeCampaigns+' live campaigns',true)+
+    kpi('TV Spend',d.tv.spend,'Television FCT Budget',d.tv.pct+' of total',true)+
+    kpi('Digital Spend',d.digital.spend,'Online Media Budget',d.digital.pct+' of total',true)+
+  '</div>'+
+  '<div class="g2" style="margin-bottom:13px">'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Monthly Ad Spend Trend (₹ Cr)</div><div class="badge b-a">12-Month</div></div>'+
+      '<div class="sc" style="height:120px">'+svgLine(d.spendTrend,col,120)+'</div>'+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Media Mix Breakdown</div><div class="badge b-g">Budget Allocation</div></div>'+
+      mixBar+mixLeg+
+    '</div>'+
+  '</div>'+
+  '<div class="g2" style="margin-bottom:13px">'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Category Ad Spend Comparison</div><div class="badge b-b">vs Competitors</div></div>'+
+      d.compSpend.slice(0,5).map(function(c){
+        var pct=Math.round((c.sp/maxSp)*100);
+        var isSelf=c.n===CUR.n;
+        return '<div class="gauge">'+
+          '<div class="gl">'+c.n+'</div>'+
+          '<div class="gt"><div class="gf" style="width:'+pct+'%;background:'+(isSelf?col:'var(--bdr2)')+'"></div></div>'+
+          '<div class="gv" style="color:'+(isSelf?col:'var(--t2)')+'">'+
+            (c.sp>999?'₹'+(c.sp/1000).toFixed(1)+'K':'₹'+c.sp)+' Cr</div></div>';
+      }).join('')+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Peak Spend Periods</div><div class="badge b-a">Campaign Calendar</div></div>'+
+      d.peakPeriods.map(function(p){
+        return '<div class="pp">'+p+'</div>';
+      }).join('')+
+      '<div class="div"></div>'+
+      '<div class="ch" style="margin-bottom:8px"><div class="ct">Media Agency</div></div>'+
+      '<div class="ag-box">'+
+        '<div class="ag-name">'+d.agency.media+'</div>'+
+        '<div class="ag-role">Media Buying Agency</div>'+
+        '<div style="margin-top:4px"><span class="tag t-p">Creative: '+d.agency.creative.split('+')[0].trim()+'</span></div>'+
+      '</div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="card">'+
+    '<div class="ch"><div class="ct">Campaign Spend Calendar</div><div class="badge b-a">Monthly Intensity</div></div>'+
+    buildCalendar(d.calendar)+
+  '</div>';
+}
+function kpi(t,v,l,chg,up){
+  return '<div class="card"><div class="ch"><div class="ct">'+t+'</div><div class="badge '+(up?'b-g':'b-r')+'">'+chg+'</div></div>'+
+    '<div class="kv">'+v+'</div><div class="kl">'+l+'</div></div>';
+}
+function buildCalendar(cal){
+  var mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var vals=mons.map(function(m){return cal[m]||0;});
+  var maxV=Math.max.apply(null,vals)||1;
+  var cols=['#1a243e','rgba(120,60,20,.4)','rgba(180,80,20,.45)','rgba(220,110,20,.5)','rgba(245,140,30,.6)','rgba(245,166,35,.85)'];
+  var labels=['No Spend','Very Low','Low','Medium','High','Peak'];
+  var html='<div class="cal-grid">';
+  mons.forEach(function(m,i){
+    var v=vals[i]; var cls=v<=1?'c-low':v<=2?'c-mid':v<=3?'c-mid':v<=4?'c-high':'c-peak';
+    var barW=Math.round((v/5)*30);
+    var amtEst=Math.round((v/maxV)*100);
+    html+='<div class="cal-cell '+cls+'">'+
+      '<div class="cal-mon">'+m+'</div>'+
+      '<div class="cal-bar" style="width:'+barW+'px;background:'+(cols[v]||cols[0])+'"></div>'+
+      '<div class="cal-val" style="color:'+(v>=4?'var(--amb)':v>=3?'var(--grn)':'var(--t3)')+'">'+labels[v]+'</div>'+
+    '</div>';
+  });
+  html+='</div>';
+  return html;
+}
+
+// ═══════════════════════════════════════════
+// PANEL: INDIA MEDIA MAP
+// ═══════════════════════════════════════════
+function renderIN(d){
+  var col=SC[CUR.s]||'#f5a623';
+  var grid=[];
+  for(var r=0;r<8;r++){grid[r]=[];for(var c=0;c<11;c++) grid[r][c]=null;}
+  STATES.forEach(function(s){grid[s[0]][s[1]]={a:s[2],n:s[3]};});
+  var tiles='';
+  for(var r=0;r<8;r++){
+    for(var c=0;c<11;c++){
+      var s=grid[r][c];
+      if(!s){tiles+='<div style="aspect-ratio:1"></div>';continue;}
+      var iv=(d.si&&d.si[s.a])||0;
+      var opp=d.opp&&d.opp.indexOf(s.a)>=0;
+      tiles+='<div class="st i'+iv+(opp?' opp':'')+'" onmouseenter="showTip(event,\''+s.n+'\',\''+s.a+'\')" onmouseleave="hideTip()">'+
+        '<span>'+s.a+'</span></div>';
+    }
+  }
+  var topSt=STATES.filter(function(s){return(d.si&&d.si[s[2]])||0>=3;})
+    .sort(function(a,b){return((d.si&&d.si[b[2]])||0)-((d.si&&d.si[a[2]])||0);}).slice(0,8);
+  var barData=STATES.slice(0,10).map(function(s){return(d.si&&d.si[s[2]]||0)*60+15+(s[2].charCodeAt(0)%50);});
+  var barLbls=STATES.slice(0,10).map(function(s){return s[2];});
+  document.getElementById('p-in').innerHTML=
+  '<div class="g2" style="margin-bottom:13px;align-items:start">'+
+    '<div class="mwrap">'+
+      '<div class="mtitle">India Media Buy Intensity — State-Wise Ad Spend Concentration</div>'+
+      '<div class="mgrid">'+tiles+'</div>'+
+      '<div class="leg">'+
+        '<div class="li"><div class="ld" style="background:rgba(245,166,35,.9)"></div>Dominant Market</div>'+
+        '<div class="li"><div class="ld" style="background:rgba(245,140,30,.65)"></div>Active Market</div>'+
+        '<div class="li"><div class="ld" style="background:rgba(180,80,20,.45)"></div>Present</div>'+
+        '<div class="li"><div class="ld" style="background:rgba(18,24,56,.45)"></div>Minimal</div>'+
+        '<div class="li"><div class="ld" style="background:rgba(79,142,247,.12);border:1px solid var(--acc)"></div>Opportunity</div>'+
+      '</div>'+
+    '</div>'+
+    '<div>'+
+      '<div class="card" style="margin-bottom:13px">'+
+        '<div class="ch"><div class="ct">Top Markets by Spend</div><div class="badge b-a">Media ₹ Concentration</div></div>'+
+        topSt.map(function(s){
+          var iv=(d.si&&d.si[s[2]])||0;
+          var sp=(d.stateSpend&&d.stateSpend[s[2]])||'₹'+(iv*55+15)+' Cr';
+          return '<div class="gauge"><div class="gl">'+s[3].split(' ')[0]+'</div>'+
+            '<div class="gt"><div class="gf" style="width:'+iv*20+'%;background:var(--amb)"></div></div>'+
+            '<div class="gv" style="color:var(--amb)">'+sp+'</div></div>';
+        }).join('')+
+      '</div>'+
+      '<div class="card">'+
+        '<div class="ch"><div class="ct">State Media Mix</div></div>'+
+        Object.entries(d.stateMedia||{MH:'TV+Digital+OTT',DL:'TV+Digital+OOH'}).map(function(e){
+          return '<div style="margin-bottom:9px"><div style="font-size:11px;font-weight:600;color:var(--t2);margin-bottom:4px">'+e[0]+'</div>'+
+            e[1].split('+').map(function(m){return '<span class="tag" style="background:'+MC[m.trim()]+'22;color:'+MC[m.trim()]+'">'+m.trim()+'</span>';}).join('')+'</div>';
+        }).join('')+
+      '</div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="card" style="margin-bottom:13px">'+
+    '<div class="ch"><div class="ct">Opportunity Markets — Untapped Media Potential</div><div class="badge b-b">Low Investment vs Market Size</div></div>'+
+    '<div style="display:flex;gap:16px;flex-wrap:wrap">'+
+      '<p style="flex:1;min-width:180px;font-size:12px;color:var(--t2);line-height:1.6">'+d.ws+'</p>'+
+      '<div>'+((d.opp||['AR','MN','MZ']).map(function(a){var st=STATES.find(function(x){return x[2]===a;});return'<span class="tag t-b">'+(st?st[3]:a)+'</span>';})).join('')+'</div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="card">'+
+    '<div class="ch"><div class="ct">Regional Ad Spend Distribution (₹ Index)</div></div>'+
+    '<div class="sc" style="height:90px">'+svgBar(barData,barLbls,'var(--amb)',90)+'</div>'+
+  '</div>';
+}
+
+// ═══════════════════════════════════════════
+// PANEL: MEDIA MIX
+// ═══════════════════════════════════════════
+function renderMX(d){
+  var medColors=['#4f8ef7','#22c98e','#9f7aea','#f5a623','#f05252','#0fcfdf','#f472b6'];
+  var medNames=Object.keys(d.mediaMix);
+  var medVals=medNames.map(function(k){return d.mediaMix[k];});
+  document.getElementById('p-mx').innerHTML=
+  '<div class="g2" style="margin-bottom:13px">'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Media Mix — Budget Allocation</div><div class="badge b-a">Full Year</div></div>'+
+      svgDonut(medNames,medVals,medColors)+
+      '<div class="div"></div>'+
+      '<div class="mix-bar" style="height:28px">'+
+        medNames.map(function(k,i){return'<div class="mix-seg" style="flex:'+d.mediaMix[k]+';background:'+medColors[i]+'">'+(d.mediaMix[k]>7?k:'')+'</div>';}).join('')+
+      '</div>'+
+    '</div>'+
+    '<div>'+
+      medBlock('TV',d.tv,'#4f8ef7',d.totalSpend,'📺')+
+    '</div>'+
+  '</div>'+
+  '<div class="g3" style="margin-bottom:13px">'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">📱 Digital</div><div class="badge b-g">'+d.digital.pct+'</div></div>'+
+      '<div class="kv" style="font-size:18px;color:var(--grn)">'+d.digital.spend+'</div>'+
+      '<div class="kl" style="margin-bottom:10px">Online Media Budget</div>'+
+      row('Platforms',d.digital.platforms.slice(0,4).join(', '))+
+      row('Formats',d.digital.formats.join(' · '))+
+      row('Target Age',d.digital.targetAge)+
+      row('Device Split',d.digital.devices)+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">🎬 OTT / Streaming</div><div class="badge b-p">'+d.ott.pct+'</div></div>'+
+      '<div class="kv" style="font-size:18px;color:var(--pur)">'+d.ott.spend+'</div>'+
+      '<div class="kl" style="margin-bottom:10px">Connected Streaming Budget</div>'+
+      row('Platforms',d.ott.platforms.slice(0,4).join(', '))+
+      row('Content Pref',d.ott.contentPref.join(', '))+
+      row('Ad Formats',d.ott.adFormats.slice(0,3).join(', '))+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">📰 Print & Others</div><div class="badge b-a">'+d.print.pct+'</div></div>'+
+      '<div class="kv" style="font-size:18px;color:var(--amb)">'+d.print.spend+'</div>'+
+      '<div class="kl" style="margin-bottom:10px">Print Media Budget</div>'+
+      row('Publications',d.print.pubs.slice(0,4).join(', '))+
+      row('Formats',d.print.formats.slice(0,3).join(', '))+
+      '<div class="div"></div>'+
+      '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);margin-bottom:7px">OOH + RADIO</div>'+
+      row('OOH Spend',d.ooh.spend+' ('+d.ooh.pct+')')+
+      row('OOH Markets',d.ooh.markets.slice(0,4).join(', '))+
+      row('Radio Spend',d.radio.spend+' ('+d.radio.pct+')')+
+      row('Radio Stations',d.radio.stations.join(', '))+
+    '</div>'+
+  '</div>';
+}
+function medBlock(title,data,col,total,ico){
+  return '<div class="card">'+
+    '<div class="ch"><div class="ct">'+ico+' '+title+'</div><div class="badge b-b">'+data.pct+'</div></div>'+
+    '<div class="kv" style="font-size:18px;color:'+col+'">'+data.spend+'</div>'+
+    '<div class="kl" style="margin-bottom:10px">Television Budget</div>'+
+    row('FCT Volume',data.fct)+
+    row('GRP Target',data.grp)+
+    row('Reach',data.reach||'N/A')+
+    '<div class="div"></div>'+
+    '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);margin-bottom:7px">TOP CHANNELS</div>'+
+    (Array.isArray(data.channels)?data.channels:data.channels.split(',')).slice(0,6).map(function(c){return'<span class="tag t-b">'+c.trim()+'</span>';}).join('')+
+    '<div style="margin-top:9px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);margin-bottom:6px">GENRES & DAYPARTS</div>'+
+    (Array.isArray(data.genres)?data.genres:data.genres.split(',')).map(function(g){return'<span class="tag t-g">'+g.trim()+'</span>';}).join('')+
+    '<div style="margin-top:6px">'+
+    (Array.isArray(data.dayparts)?data.dayparts:data.dayparts.split(',')).slice(0,3).map(function(g){return'<span class="tag t-a">'+g.trim()+'</span>';}).join('')+
+    '</div></div>';
+}
+function row(l,v){
+  return '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--bdr);font-size:11px">'+
+    '<span style="color:var(--t3)">'+l+'</span><span style="color:var(--t2);font-weight:500;text-align:right;max-width:60%">'+v+'</span></div>';
+}
+
+// ═══════════════════════════════════════════
+// PANEL: CAMPAIGNS
+// ═══════════════════════════════════════════
+function renderCP(d){
+  var live=d.campaigns.filter(function(c){return c.live;});
+  var past=d.campaigns.filter(function(c){return !c.live;});
+  document.getElementById('p-cp').innerHTML=
+  '<div class="g2" style="margin-bottom:13px">'+
+    '<div>'+
+      '<div style="font-size:11px;font-weight:700;color:var(--grn);margin-bottom:9px;display:flex;align-items:center;gap:6px"><span class="ldot"></span>ACTIVE CAMPAIGNS ('+live.length+')</div>'+
+      live.map(function(c){return campRow(c);}).join('')+
+      (past.length?'<div style="font-size:11px;font-weight:700;color:var(--t3);margin:13px 0 9px">RECENT COMPLETED ('+past.length+')</div>'+past.map(function(c){return campRow(c);}).join(''):'')+
+    '</div>'+
+    '<div>'+
+      '<div class="card" style="margin-bottom:13px">'+
+        '<div class="ch"><div class="ct">Campaign Calendar 2025</div><div class="badge b-a">Spend Heatmap</div></div>'+
+        buildCalendar(d.calendar)+
+      '</div>'+
+      '<div class="card">'+
+        '<div class="ch"><div class="ct">Media Agency Details</div><div class="badge b-p">Buying & Planning</div></div>'+
+        '<div class="ag-box" style="margin-bottom:9px">'+
+          '<div class="ag-name">'+d.agency.media+'</div>'+
+          '<div class="ag-role">Media Planning & Buying Agency</div>'+
+        '</div>'+
+        '<div class="ag-box" style="margin-bottom:9px">'+
+          '<div class="ag-name">'+d.agency.creative+'</div>'+
+          '<div class="ag-role">Creative / AOR Agency</div>'+
+        '</div>'+
+        row('Trading Desk',d.agency.trading)+
+        row('Contact',d.agency.contact)+
+        '<div class="div"></div>'+
+        '<div class="ch" style="margin-bottom:7px"><div class="ct">Peak Periods</div></div>'+
+        d.peakPeriods.map(function(p){return'<div style="font-size:11px;color:var(--t2);padding:4px 0;border-bottom:1px solid var(--bdr)">📅 '+p+'</div>';}).join('')+
+      '</div>'+
+    '</div>'+
+  '</div>';
+}
+function campRow(c){
+  return '<div class="cr">'+
+    '<div class="cr-dot '+(c.live?'cr-live':'cr-past')+'"></div>'+
+    '<div class="cr-info">'+
+      '<div class="cr-name">'+c.n+'</div>'+
+      '<div class="cr-meta">'+c.med+'<br>'+c.dur+' &nbsp;·&nbsp; Agency: '+c.agency+'</div>'+
+      '<div style="margin-top:4px">'+
+        c.med.split('+').map(function(m){var mt=m.trim().split(' ')[0];return'<span class="tag" style="background:'+(MC[mt]||'var(--accg)')+'22;color:'+(MC[mt]||'var(--acc)')+'">'+m.trim()+'</span>';}).join('')+
+      '</div>'+
+    '</div>'+
+    '<div class="cr-right">'+
+      '<div class="cr-budget">'+c.budget+'</div>'+
+      '<div class="cr-status" style="color:'+(c.live?'var(--grn)':'var(--t3)')+'">'+
+        (c.live?'● LIVE':'◌ ENDED')+'</div>'+
+    '</div></div>';
+}
+
+// ═══════════════════════════════════════════
+// PANEL: AUDIENCE FIT
+// ═══════════════════════════════════════════
+function renderAU(d){
+  var au=d.audience;
+  var gPct=parseInt(au.gender.split('%')[0].split(' ').pop())||50;
+  var gCol1=gPct>=50?'#4f8ef7':'#f472b6';
+  var gCol2=gPct>=50?'#f472b6':'#4f8ef7';
+  document.getElementById('p-au').innerHTML=
+  '<div class="g3" style="margin-bottom:13px">'+
+    '<div class="card span2">'+
+      '<div class="ch"><div class="ct">Target Audience Profile</div><div class="badge b-b">Primary TG</div></div>'+
+      '<div class="g2">'+
+        '<div>'+
+          row('Primary TG',au.primary)+row('Secondary TG',au.secondary)+
+          row('SEC Class',au.sec)+row('Language',au.lang)+row('Geography',au.geo)+
+        '</div>'+
+        '<div>'+
+          '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);margin-bottom:9px">GENDER SPLIT</div>'+
+          '<div class="aud-split" style="height:20px;border-radius:6px">'+
+            '<div class="aud-m" style="flex:'+gPct+';background:'+gCol1+'"></div>'+
+            '<div class="aud-f" style="flex:'+(100-gPct)+';background:'+gCol2+'"></div>'+
+          '</div>'+
+          '<div class="aud-label">'+au.gender+'</div>'+
+          '<div class="div"></div>'+
+          '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);margin-bottom:7px">SEC CLASSIFICATION</div>'+
+          au.sec.split(',').map(function(s){return'<span class="tag t-b">'+s.trim()+'</span>';}).join('')+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Content Affinity</div><div class="badge b-g">Genre Match Score</div></div>'+
+      '<p style="font-size:11px;color:var(--t3);margin-bottom:10px">How strongly this brand\'s audience consumes each content genre — helps identify your best inventory match.</p>'+
+      au.affinities.map(function(a){
+        return '<div class="aff-item">'+
+          '<div class="aff-ico">'+a.ico+'</div>'+
+          '<div class="aff-label">'+a.label+'</div>'+
+          '<div style="display:flex;align-items:center;gap:7px">'+
+            '<div class="aff-bar"><div class="aff-fill" style="width:'+a.score+'%;background:'+a.col+'"></div></div>'+
+            '<div class="aff-score" style="color:'+a.col+'">'+a.score+'</div>'+
+          '</div></div>';
+      }).join('')+
+    '</div>'+
+  '</div>'+
+  '<div class="g2">'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Inventory Affinity Matrix</div><div class="badge b-a">Best Match Inventory Types</div></div>'+
+      [
+        {t:'Prime Time TV Spots',s:au.affinities[0]?.score||70,d:"High match with brand's core audience watching schedule"},
+        {t:'Live Sports Pre-Roll',s:au.affinities[1]?.score||65,d:'Sports content audience alignment with brand TG'},
+        {t:'OTT Branded Content',s:au.affinities[2]?.score||60,d:'Long-form streaming content engagement'},
+        {t:'Digital Video (15s/30s)',s:au.affinities[5]?.score||75,d:'Mobile-first social video reach'},
+        {t:'Print / Premium Digital',s:Math.round((au.affinities[3]?.score||60)*0.85),d:'Premium editorial contextual alignment'},
+      ].map(function(item){
+        var col=item.s>=80?'var(--grn)':item.s>=65?'var(--amb)':'var(--t3)';
+        return '<div style="padding:9px 0;border-bottom:1px solid var(--bdr)">'+
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">'+
+            '<span style="font-size:12px;font-weight:600">'+item.t+'</span>'+
+            '<span style="font-size:13px;font-weight:800;color:'+col+'">'+item.s+'</span>'+
+          '</div>'+
+          '<div style="font-size:10px;color:var(--t3)">'+item.d+'</div>'+
+          '<div style="height:3px;background:var(--bdr);border-radius:2px;margin-top:5px;overflow:hidden">'+
+            '<div style="height:100%;width:'+item.s+'%;background:'+col+';border-radius:2px"></div></div>'+
+        '</div>';
+      }).join('')+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Language & Regional Profile</div></div>'+
+      '<p style="font-size:12px;color:var(--t2);line-height:1.7;margin-bottom:13px">'+au.lang+'</p>'+
+      ['Hindi Belt (UP, MP, RJ, BR)','South India (TN, KA, AP, TG, KL)','Western India (MH, GJ)','East India (WB, OD, JH)','Metro Cities (Mumbai, Delhi, Bengaluru)']
+        .map(function(r,i){
+          var sc=au.affinities[i]?.score||60+i*5;
+          return '<div class="gauge">'+
+            '<div class="gl" style="width:160px">'+r+'</div>'+
+            '<div class="gt"><div class="gf" style="width:'+sc+'%;background:var(--acc)"></div></div>'+
+            '<div class="gv" style="color:var(--acc)">'+sc+'%</div></div>';
+        }).join('')+
+    '</div>'+
+  '</div>';
+}
+
+// ═══════════════════════════════════════════
+// PANEL: PITCH BRIEF
+// ═══════════════════════════════════════════
+function renderPB(d){
+  var col=SC[CUR.s]||'#4f8ef7';
+  var ini=CUR.n.split(' ').map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
+  document.getElementById('p-pb').innerHTML=
+  '<div style="display:flex;align-items:center;gap:13px;margin-bottom:17px;padding:17px;background:linear-gradient(135deg,rgba(245,166,35,.07),rgba(159,122,234,.04));border:1px solid rgba(245,166,35,.22);border-radius:11px">'+
+    '<div style="width:50px;height:50px;border-radius:11px;background:linear-gradient(135deg,'+col+','+col+'88);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;flex-shrink:0">'+ini+'</div>'+
+    '<div>'+
+      '<div style="font-size:19px;font-weight:800">'+CUR.n+'</div>'+
+      '<div style="font-size:11px;color:var(--t3)">'+CUR.tag+' &nbsp;·&nbsp; '+CUR.s+' &nbsp;·&nbsp; Media Agency: '+d.agency.media+'</div>'+
+      '<div style="margin-top:5px">'+
+        '<span class="tag t-a">Ad Spend: '+d.totalSpend+'</span>'+
+        '<span class="tag t-g">Growth: '+d.spendG+'</span>'+
+        '<span class="tag t-b">SOV: '+d.sov+'</span>'+
+        '<span class="tag t-p">Active Campaigns: '+d.activeCampaigns+'</span>'+
+      '</div>'+
+    '</div>'+
+    '<div style="margin-left:auto"><button class="hbtn hbtn-p" onclick="window.print()">&#8595; Export PDF</button></div>'+
+  '</div>'+
+  '<div class="pcard">'+
+    pSect('Current Media Investment',[
+      'Total India Ad Spend: '+d.totalSpend+' ('+d.spendG+' YoY)',
+      'TV: '+d.tv.spend+' ('+d.tv.pct+') &nbsp;|&nbsp; Digital: '+d.digital.spend+' ('+d.digital.pct+') &nbsp;|&nbsp; OTT: '+d.ott.spend+' ('+d.ott.pct+')',
+      'Share of Voice in '+d.sov_label+': '+d.sov,
+    ])+
+    pSect('Media Mix & Channel Presence',[
+      'Television: '+d.tv.channels.slice(0,5).join(', ')+' — Daypart focus: '+d.tv.dayparts[0],
+      'Digital: '+d.digital.platforms.slice(0,4).join(', ')+' — Formats: '+d.digital.formats[0],
+      'OTT: '+d.ott.platforms.slice(0,4).join(', ')+' — Content: '+d.ott.contentPref.slice(0,3).join(', '),
+    ])+
+    pSect('Peak Spend Periods (Best Pitch Windows)',
+      d.peakPeriods.map(function(p){return p;}))+
+    pSect('Recommended Pitch Angle','<div class="pabox"><p>'+d.pitchAngle+'</p></div>')+
+    pSect('Recommended Inventory to Pitch',
+      d.inventory.map(function(inv){return inv;}))+
+    pSect('Decision Makers to Target',
+      '<div class="dmchips">'+d.dm.map(function(dm){return'<div class="dmc">'+dm+'</div>';}).join('')+'</div>')+
+    pSect('White Space Opportunity',
+      [d.ws])+
+  '</div>';
+}
+function pSect(title,content){
+  var body='';
+  if(typeof content==='string') body=content;
+  else if(Array.isArray(content)) body=content.map(function(p){return'<div class="pp">'+p+'</div>';}).join('');
+  return '<div class="psect"><div class="pstit">'+title+'</div>'+body+'</div>';
+}
+
+// ═══════════════════════════════════════════
+// TOOLTIP
+// ═══════════════════════════════════════════
+function showTip(e,name,abbr){
+  if(!CUR) return;
+  var d=getD(CUR.id);
+  var iv=(d.si&&d.si[abbr])||0;
+  var sp=(d.stateSpend&&d.stateSpend[abbr])||'₹'+(iv*55+10)+' Cr (est.)';
+  var topMed=(d.stateMedia&&d.stateMedia[abbr])||'TV, Digital';
+  var ch=(d.tv.channels||[]).slice(0,2).join(', ')||'Star Plus, Colors';
+  var sigs=['No Presence','Minimal','Emerging','Active','Strong','Dominant'];
+  document.getElementById('ttn').textContent=name;
+  document.getElementById('ttsp').textContent=sp;
+  document.getElementById('ttit').textContent=iv+' / 5';
+  document.getElementById('ttmd').textContent=topMed;
+  document.getElementById('ttch').textContent=ch;
+  var tt=document.getElementById('tt');
+  tt.classList.add('show');
+  tt.style.left=(e.clientX+14)+'px';
+  tt.style.top=(e.clientY-12)+'px';
+}
+function hideTip(){document.getElementById('tt').classList.remove('show');}
+
+// ═══════════════════════════════════════════
+// CATEGORY COMPETITOR DATA
+// ═══════════════════════════════════════════
+var CAT_DATA = {
+  FMCG:{
+    brands:['HUL','PG','ITC','Dabur','Marico','Colgate','Nestle','Britannia'],
+    names: {HUL:'HUL',PG:'P&G',ITC:'ITC',Dabur:'Dabur',Marico:'Marico',Colgate:'Colgate',Nestle:'Nestle',Britannia:'Britannia'},
+    spend: {HUL:4250,PG:2100,ITC:1840,Dabur:1620,Marico:980,Colgate:680,Nestle:720,Britannia:540},
+    spendTrend:{
+      HUL: [290,310,340,380,420,360,310,340,390,440,470,400],
+      PG:  [140,150,160,190,210,175,145,160,185,215,230,190],
+      ITC: [120,130,145,175,195,160,130,150,170,200,215,175],
+      Dabur:[105,115,130,165,180,150,120,135,155,185,200,160],
+      Marico:[60,65,75,95,105,88,68,78,90,110,118,90],
+    },
+    mix:{
+      HUL:    {TV:42,Digital:28,OTT:12,Print:8,OOH:6,Radio:3,Cinema:1},
+      PG:     {TV:48,Digital:25,OTT:10,Print:9,OOH:5,Radio:2,Cinema:1},
+      ITC:    {TV:45,Digital:22,OTT:8, Print:12,OOH:8,Radio:4,Cinema:1},
+      Dabur:  {TV:50,Digital:20,OTT:8, Print:12,OOH:6,Radio:3,Cinema:1},
+      Marico: {TV:38,Digital:33,OTT:14,Print:7, OOH:5,Radio:2,Cinema:1},
+      Colgate:{TV:55,Digital:18,OTT:6, Print:12,OOH:6,Radio:2,Cinema:1},
+      Nestle: {TV:44,Digital:26,OTT:12,Print:10,OOH:5,Radio:2,Cinema:1},
+      Britannia:{TV:52,Digital:20,OTT:8,Print:10,OOH:7,Radio:2,Cinema:1},
+    },
+    channels:[
+      {name:'Star Plus',   type:'TV-GEC',   data:{HUL:3,PG:3,ITC:2,Dabur:3,Marico:2,Colgate:3,Nestle:2,Britannia:2}},
+      {name:'Colors',      type:'TV-GEC',   data:{HUL:3,PG:2,ITC:2,Dabur:2,Marico:1,Colgate:2,Nestle:2,Britannia:1}},
+      {name:'Zee TV',      type:'TV-GEC',   data:{HUL:2,PG:2,ITC:3,Dabur:3,Marico:2,Colgate:2,Nestle:2,Britannia:2}},
+      {name:'Sony TV',     type:'TV-GEC',   data:{HUL:2,PG:2,ITC:1,Dabur:2,Marico:1,Colgate:1,Nestle:2,Britannia:1}},
+      {name:'Star Sports', type:'TV-Sports',data:{HUL:2,PG:1,ITC:3,Dabur:1,Marico:1,Colgate:0,Nestle:2,Britannia:1}},
+      {name:'Sun TV',      type:'TV-Regional',data:{HUL:3,PG:2,ITC:2,Dabur:2,Marico:2,Colgate:2,Nestle:1,Britannia:1}},
+      {name:'JioCinema',   type:'OTT',      data:{HUL:3,PG:2,ITC:2,Dabur:1,Marico:2,Colgate:1,Nestle:2,Britannia:1}},
+      {name:'Hotstar',     type:'OTT',      data:{HUL:3,PG:3,ITC:2,Dabur:2,Marico:2,Colgate:1,Nestle:2,Britannia:1}},
+      {name:'Amazon Prime',type:'OTT',      data:{HUL:2,PG:2,ITC:1,Dabur:1,Marico:2,Colgate:0,Nestle:2,Britannia:1}},
+      {name:'YouTube',     type:'Digital',  data:{HUL:3,PG:3,ITC:3,Dabur:3,Marico:3,Colgate:2,Nestle:3,Britannia:2}},
+      {name:'Instagram',   type:'Digital',  data:{HUL:3,PG:3,ITC:2,Dabur:2,Marico:3,Colgate:2,Nestle:2,Britannia:2}},
+      {name:'Programmatic',type:'Digital',  data:{HUL:3,PG:2,ITC:2,Dabur:1,Marico:2,Colgate:1,Nestle:2,Britannia:1}},
+      {name:'TOI / HT',    type:'Print',    data:{HUL:2,PG:2,ITC:3,Dabur:3,Marico:1,Colgate:3,Nestle:2,Britannia:2}},
+      {name:'Radio Mirchi',type:'Radio',    data:{HUL:2,PG:1,ITC:2,Dabur:2,Marico:1,Colgate:1,Nestle:1,Britannia:1}},
+    ],
+    catAvgMix:{TV:47,Digital:24,OTT:10,Print:10,OOH:6,Radio:2,Cinema:1},
+    insights:{
+      HUL:[
+        {ico:'📺',title:'Star Sports under-invested vs ITC',desc:"ITC buys Star Sports at heavy intensity (3/3) for its Bingo/Sunfeast brands. HUL only at medium (2/3). Sports adjacency pitch for Surf Excel / Lifebuoy is viable.",type:'gap',tc:'t-a'},
+        {ico:'📰',title:'Print SOV lower than Colgate & Dabur',desc:"Colgate and Dabur both run heavy print (12%+ of mix). HUL's 8% print allocation leaves space for a premium newspaper front-page pitch — especially for Ponds, Dove.",type:'gap',tc:'t-r'},
+        {ico:'🎬',title:'OTT ahead of all FMCG competitors',desc:"HUL's 12% OTT allocation is the highest in category. Pitch premium OTT inventory — branded content, mid-roll, and CTV — where they are already best-in-class buyers.",type:'strength',tc:'t-g'},
+        {ico:'📱',title:'Marico outspends HUL on Digital %',desc:"Marico allocates 33% to digital vs HUL's 28%. HUL still leads in absolute digital ₹ but a performance/programmatic upsell could close the % gap.",type:'opp',tc:'t-b'},
+      ],
+    },
+  },
+  Telecom:{
+    brands:['Jio','Airtel','Vi','BSNL'],
+    names:{Jio:'Jio',Airtel:'Airtel',Vi:'Vi',BSNL:'BSNL'},
+    spend:{Jio:3100,Airtel:1850,Vi:420,BSNL:95},
+    spendTrend:{
+      Jio:   [200,210,260,310,280,230,220,240,280,310,330,430],
+      Airtel:[120,125,145,175,158,130,122,138,158,178,196,205],
+      Vi:    [38,36,32,30,28,25,24,26,24,22,22,20],
+      BSNL:  [9,8,8,7,7,6,6,7,8,8,9,12],
+    },
+    mix:{
+      Jio:   {TV:28,Digital:35,OTT:20,Print:4,OOH:10,Radio:2,Cinema:1},
+      Airtel:{TV:34,Digital:30,OTT:16,Print:8,OOH:9,Radio:2,Cinema:1},
+      Vi:    {TV:42,Digital:26,OTT:10,Print:10,OOH:8,Radio:3,Cinema:1},
+      BSNL:  {TV:30,Digital:18,OTT:4, Print:28,OOH:14,Radio:5,Cinema:1},
+    },
+    channels:[
+      {name:'Star Sports',  type:'TV-Sports', data:{Jio:3,Airtel:3,Vi:2,BSNL:0}},
+      {name:'Star Plus',    type:'TV-GEC',    data:{Jio:2,Airtel:2,Vi:3,BSNL:1}},
+      {name:'News18 / NDTV',type:'TV-News',   data:{Jio:3,Airtel:2,Vi:2,BSNL:3}},
+      {name:'Colors / Zee', type:'TV-GEC',    data:{Jio:2,Airtel:2,Vi:3,BSNL:1}},
+      {name:'JioCinema',    type:'OTT',       data:{Jio:3,Airtel:1,Vi:0,BSNL:0}},
+      {name:'Hotstar',      type:'OTT',       data:{Jio:2,Airtel:3,Vi:2,BSNL:0}},
+      {name:'Amazon Prime', type:'OTT',       data:{Jio:2,Airtel:2,Vi:1,BSNL:0}},
+      {name:'YouTube',      type:'Digital',   data:{Jio:3,Airtel:3,Vi:2,BSNL:1}},
+      {name:'Instagram',    type:'Digital',   data:{Jio:3,Airtel:3,Vi:2,BSNL:0}},
+      {name:'Google Search',type:'Digital',   data:{Jio:3,Airtel:3,Vi:2,BSNL:1}},
+      {name:'Programmatic', type:'Digital',   data:{Jio:3,Airtel:2,Vi:1,BSNL:0}},
+      {name:'TOI / HT',     type:'Print',     data:{Jio:2,Airtel:2,Vi:2,BSNL:3}},
+      {name:'OOH / Transit',type:'OOH',       data:{Jio:3,Airtel:3,Vi:2,BSNL:2}},
+      {name:'Radio',        type:'Radio',     data:{Jio:2,Airtel:2,Vi:2,BSNL:2}},
+    ],
+    catAvgMix:{TV:34,Digital:27,OTT:13,Print:13,OOH:10,Radio:3,Cinema:0},
+    insights:{
+      Jio:[
+        {ico:'🎬',title:'Airtel dominates Hotstar; Jio owns JioCinema',desc:"Airtel buys Hotstar at 3/3 intensity while Jio focuses on JioCinema. For a media house selling Hotstar inventory, Jio is a prime re-activation target — they buy OTT but not on your property.",type:'gap',tc:'t-a'},
+        {ico:'📰',title:'Jio radically under-invests in Print vs BSNL',desc:"BSNL allocates 28% to print (government notices + brand). Jio at 4% print is the lowest in category — pitch a strategic newspaper front-page or branded supplement for the 5G narrative.",type:'gap',tc:'t-r'},
+        {ico:'📺',title:'Jio weakest on GEC TV vs Airtel & Vi',desc:"Vi and Airtel both index higher on GEC (Star Plus, Colors). Jio concentrates on Sports and News. A GEC prime time integration for JioCinema promotions is an untapped pitch.",type:'opp',tc:'t-b'},
+        {ico:'💻',title:'Jio leads digital spend — upsell premium formats',desc:"Jio is the #1 digital spender in telecom at 35% mix. Pitch CTV, programmatic video, and social video upgrades — they are a receptive buyer for premium digital formats.",type:'strength',tc:'t-g'},
+      ],
+    },
+  },
+  Sports:{
+    brands:['Dream11','MPL','My11C','WinZO'],
+    names:{Dream11:'Dream11',MPL:'MPL',My11C:'My11Circle',WinZO:'WinZO'},
+    spend:{Dream11:1620,MPL:380,My11C:290,WinZO:210},
+    spendTrend:{
+      Dream11:[80,90,140,220,160,90,80,100,130,180,110,240],
+      MPL:    [25,28,35,45,38,22,20,24,30,42,28,43],
+      My11C:  [18,20,26,38,30,16,15,18,22,34,20,33],
+      WinZO:  [14,15,18,25,22,13,12,14,16,24,16,21],
+    },
+    mix:{
+      Dream11:{TV:38,Digital:32,OTT:18,OOH:8,Radio:2,Print:1,Cinema:1},
+      MPL:    {TV:30,Digital:40,OTT:14,OOH:8,Radio:3,Print:4,Cinema:1},
+      My11C:  {TV:34,Digital:36,OTT:16,OOH:8,Radio:2,Print:3,Cinema:1},
+      WinZO:  {TV:25,Digital:48,OTT:14,OOH:8,Radio:2,Print:2,Cinema:1},
+    },
+    channels:[
+      {name:'Star Sports',  type:'TV-Sports', data:{Dream11:3,MPL:2,My11C:2,WinZO:1}},
+      {name:'Sony Sports',  type:'TV-Sports', data:{Dream11:3,MPL:2,My11C:2,WinZO:1}},
+      {name:'DD Sports',    type:'TV-Sports', data:{Dream11:2,MPL:1,My11C:1,WinZO:0}},
+      {name:'Star Plus/GEC',type:'TV-GEC',    data:{Dream11:2,MPL:1,My11C:1,WinZO:0}},
+      {name:'JioCinema',    type:'OTT',       data:{Dream11:3,MPL:2,My11C:2,WinZO:1}},
+      {name:'Hotstar',      type:'OTT',       data:{Dream11:3,MPL:1,My11C:2,WinZO:1}},
+      {name:'Sony LIV',     type:'OTT',       data:{Dream11:2,MPL:1,My11C:1,WinZO:0}},
+      {name:'YouTube',      type:'Digital',   data:{Dream11:3,MPL:3,My11C:3,WinZO:3}},
+      {name:'Instagram',    type:'Digital',   data:{Dream11:3,MPL:3,My11C:2,WinZO:3}},
+      {name:'Twitter / X',  type:'Digital',   data:{Dream11:3,MPL:2,My11C:2,WinZO:2}},
+      {name:'Programmatic', type:'Digital',   data:{Dream11:2,MPL:2,My11C:1,WinZO:2}},
+      {name:'OOH / Stadium',type:'OOH',       data:{Dream11:3,MPL:2,My11C:2,WinZO:1}},
+      {name:'Radio',        type:'Radio',     data:{Dream11:1,MPL:1,My11C:1,WinZO:0}},
+      {name:'Print / Sports',type:'Print',    data:{Dream11:1,MPL:1,My11C:0,WinZO:0}},
+    ],
+    catAvgMix:{TV:32,Digital:39,OTT:16,OOH:8,Radio:2,Print:3,Cinema:0},
+    insights:{
+      Dream11:[
+        {ico:'📱',title:'WinZO & MPL outspend Dream11 on Digital %',desc:"WinZO allocates 48% to digital and MPL 40% vs Dream11's 32%. Dream11 has scale but competitor share-of-digital is rising. Pitch incremental digital video and performance inventory.",type:'gap',tc:'t-a'},
+        {ico:'🎙️',title:'Radio blind spot across entire category',desc:"All fantasy brands allocate just 1–2% to radio. With 400M+ radio listeners in cricket-crazy Tier-2 cities (Bihar, UP, Jharkhand), a sponsored cricket commentary segment pitch is a category-wide opportunity.",type:'opp',tc:'t-b'},
+        {ico:'🏆',title:'Dream11 dominates sports TV — upsell GEC',desc:"Dream11 has locked up Star Sports and Sony Sports. The untapped pitch is GEC properties during cricket conversation moments — reality show integrations, comedy shows with cricket hooks.",type:'opp',tc:'t-c'},
+        {ico:'🎬',title:'Sony LIV under-indexed vs JioCinema & Hotstar',desc:"Dream11 scores 2/3 on Sony LIV vs 3/3 on JioCinema and Hotstar. Sony LIV carries PKL and international cricket rights — a targeted pitch for kabaddi/cricket OTT inventory.",type:'gap',tc:'t-r'},
+      ],
+    },
+  },
+};
+
+// For brands not in the 3 flagship categories, build dynamic category data
+function getCatData(brand) {
+  var catMap = {
+    FMCG:'FMCG', Auto:'Auto', BFSI:'BFSI', Telecom:'Telecom',
+    EdTech:'EdTech', 'E-Com':'E-Com', 'F&B':'F&B',
+    Health:'Health', Sports:'Sports', Luxury:'Luxury'
+  };
+  var sec = brand.s;
+  // Return a rich preset if available
+  if (sec==='FMCG')    return CAT_DATA.FMCG;
+  if (sec==='Telecom') return CAT_DATA.Telecom;
+  if (sec==='Sports')  return CAT_DATA.Sports;
+  // Generate for other sectors
+  var peers = BRANDS.filter(function(b){return b.s===sec;});
+  var seed = brand.id.charCodeAt(0)*13 % 89;
+  function rn(lo,hi){return lo+(seed*(brand.id.length+1))%(hi-lo+1);}
+  var bids = peers.map(function(b){return b.id;});
+  var names={}, spend={}, mix={}, spendTrend={};
+  var baseSpend = rn(400,4000);
+  peers.forEach(function(b,i){
+    names[b.id]=b.n;
+    var s = Math.round(baseSpend * Math.max(0.15, 1-(i*0.22)-(Math.random()*0.1)));
+    spend[b.id]=s;
+    var tv=rn(25,55), dig=rn(18,38), ott=rn(6,18);
+    var rem=100-tv-dig-ott;
+    mix[b.id]={TV:tv,Digital:dig,OTT:ott,Print:Math.floor(rem*0.35),OOH:Math.floor(rem*0.40),Radio:Math.floor(rem*0.18),Cinema:rem-Math.floor(rem*0.35)-Math.floor(rem*0.40)-Math.floor(rem*0.18)};
+    spendTrend[b.id]=Array.from({length:12},function(_,k){return Math.max(5,Math.round((s/12)*(0.55+Math.random()*0.9)));});
+  });
+  var tvP=rn(32,50), digP=rn(20,35), ottP=rn(7,15);
+  var rem2=100-tvP-digP-ottP;
+  var catAvgMix={TV:tvP,Digital:digP,OTT:ottP,Print:Math.floor(rem2*0.35),OOH:Math.floor(rem2*0.4),Radio:Math.floor(rem2*0.18),Cinema:1};
+  var chProps=[
+    {name:'Star Plus',type:'TV-GEC'},{name:'Colors',type:'TV-GEC'},{name:'Star Sports',type:'TV-Sports'},
+    {name:'JioCinema',type:'OTT'},{name:'Hotstar',type:'OTT'},{name:'Amazon Prime',type:'OTT'},
+    {name:'YouTube',type:'Digital'},{name:'Instagram',type:'Digital'},{name:'Programmatic',type:'Digital'},
+    {name:'TOI / HT',type:'Print'},{name:'OOH Metro',type:'OOH'},{name:'Radio Mirchi',type:'Radio'},
+  ];
+  var channels=chProps.map(function(ch){
+    var data={};
+    peers.forEach(function(b,i){data[b.id]=Math.max(0,3-Math.floor(i/2)+(Math.round(Math.random()*2)-1));});
+    return {name:ch.name,type:ch.type,data:data};
+  });
+  var ins=[
+    {ico:'📺',title:'Category TV spending concentrated in prime time GEC',desc:'Most brands in this category run GEC prime time. Pitch day-part differentiation — morning or afternoon slots — for a cost-efficient reach story.',type:'opp',tc:'t-b'},
+    {ico:'🎬',title:'OTT under-indexed across the category',desc:'The category average OTT allocation is below the market norm. Pitch branded content and pre-roll packages with audience proof points.',type:'gap',tc:'t-a'},
+    {ico:'📱',title:'Digital-first competitors gaining share of voice',desc:'Smaller brands in this category over-index on digital, growing their SOV efficiently. A digital-plus-TV combo pitch could help this brand defend its SOV.',type:'opp',tc:'t-c'},
+    {ico:'🗺️',title:'Regional media under-utilised across category',desc:'Regional language TV and OTT is underdeveloped in this category vs national media. Pitch regional inventory as a low-competition, high-ROI addition.',type:'gap',tc:'t-g'},
+  ];
+  var insightsObj={}; insightsObj[brand.id]=ins;
+  return {brands:bids,names:names,spend:spend,spendTrend:spendTrend,mix:mix,channels:channels,catAvgMix:catAvgMix,insights:insightsObj};
+}
+
+// ═══════════════════════════════════════════
+// PANEL: COMPETITOR INTEL
+// ═══════════════════════════════════════════
+function renderCI(d) {
+  var col = SC[CUR.s] || '#4f8ef7';
+  var cat = getCatData(CUR);
+  var brands = cat.brands;
+  var maxSpend = Math.max.apply(null, brands.map(function(b){return cat.spend[b]||0;}));
+  var totalCatSpend = brands.reduce(function(a,b){return a+(cat.spend[b]||0);},0);
+  var medColors = {TV:'#4f8ef7',Digital:'#22c98e',OTT:'#9f7aea',Print:'#f5a623',OOH:'#0fcfdf',Radio:'#f05252',Cinema:'#f472b6'};
+  var brandColors = ['#4f8ef7','#22c98e','#9f7aea','#f5a623','#f05252','#0fcfdf','#f472b6','#fb923c'];
+
+  // ── Multi-line trend SVG ──
+  function svgMultiLine(trendsObj, bids, colors, h) {
+    h = h||110; var w=420, pad=20;
+    var allVals=[]; bids.forEach(function(b){if(trendsObj[b]) allVals=allVals.concat(trendsObj[b]);});
+    var mn=Math.min.apply(null,allVals)||0, mx=Math.max.apply(null,allVals)||1, rng=mx-mn||1;
+    var lines = bids.map(function(b,ci){
+      var td=trendsObj[b]; if(!td) return '';
+      var pts=td.map(function(v,i){
+        return (pad+(i/(td.length-1))*(w-pad*2))+','+(h-pad-((v-mn)/rng)*(h-pad*2));
+      }).join(' ');
+      var isSelected = b===CUR.id;
+      return '<polyline points="'+pts+'" fill="none" stroke="'+colors[ci]+'" stroke-width="'+(isSelected?2.5:1.5)+'" stroke-opacity="'+(isSelected?1:0.55)+'" stroke-linejoin="round" stroke-dasharray="'+(isSelected?'none':'4,2')+'"/>';
+    }).join('');
+    var lbs=MO.map(function(l,i){
+      var x=pad+(i/(MO.length-1))*(w-pad*2);
+      return '<text x="'+x+'" y="'+(h-4)+'" text-anchor="middle" fill="#4a5580" font-size="8">'+l+'</text>';
+    }).join('');
+    return '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:'+h+'px">'+
+      '<line x1="'+pad+'" y1="'+(h-pad)+'" x2="'+(w-pad)+'" y2="'+(h-pad)+'" stroke="#18224a"/>'+
+      lines+lbs+'</svg>';
+  }
+
+  // ── SOV mini ring ──
+  function sovRing(pct, col, name) {
+    var r=22, c=26, circ=2*Math.PI*r, dash=circ*(pct/100), gap=circ-dash;
+    return '<div class="sov-item">'+
+      '<div class="sov-ring">'+
+        '<svg width="52" height="52" viewBox="0 0 52 52">'+
+          '<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="var(--bdr)" stroke-width="5"/>'+
+          '<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="5" stroke-dasharray="'+dash.toFixed(1)+' '+gap.toFixed(1)+'" stroke-linecap="round" transform="rotate(-90 '+c+' '+c+')" style="transition:stroke-dasharray .5s"/>'+
+        '</svg>'+
+        '<div class="sov-val" style="color:'+col+'">'+pct+'%</div>'+
+      '</div>'+
+      '<div class="sov-name">'+name+'</div>'+
+    '</div>';
+  }
+
+  // ── Channel matrix ──
+  function buildMatrix(channels, brands, bnames, selectedId) {
+    var typeColors={
+      'TV-GEC':'#4f8ef7','TV-Sports':'#22c98e','TV-News':'#0fcfdf','TV-Regional':'#9f7aea',
+      'OTT':'#c084fc','Digital':'#22c98e','Print':'#f5a623','OOH':'#0fcfdf','Radio':'#f05252'
+    };
+    var visibleBrands = brands.slice(0,7);
+    var html='<div style="overflow-x:auto"><table class="cmat"><thead><tr>'+
+      '<th class="ch-prop">Property / Medium</th>'+
+      visibleBrands.map(function(b,i){
+        var isSel=b===selectedId;
+        return '<th style="color:'+(isSel?'var(--amb)':'var(--t3)')+';font-weight:'+(isSel?'800':'700')+'">'+
+          (bnames[b]||b).split(' ')[0]+(isSel?' ★':'')+'</th>';
+      }).join('')+
+    '</tr></thead><tbody>';
+    var lastType='';
+    channels.forEach(function(ch){
+      if(ch.type!==lastType){
+        lastType=ch.type;
+        var tc=typeColors[ch.type]||'#4a5580';
+        html+='<tr><td colspan="'+(visibleBrands.length+1)+'" style="padding:7px 7px 3px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;color:'+tc+'">'+ch.type+'</td></tr>';
+      }
+      html+='<tr><td class="ch-prop">'+ch.name+'<span>'+ch.type+'</span></td>';
+      visibleBrands.forEach(function(b){
+        var v=ch.data[b]||0;
+        var isSel=b===selectedId;
+        var cls=isSel?('cm-self-'+v):('cm-'+v);
+        var lbl=v===0?'—':v===1?'Low':v===2?'Med':'High';
+        html+='<td class="cm-cell"><div class="cm-dot '+cls+'">'+lbl+'</div></td>';
+      });
+      html+='</tr>';
+    });
+    html+='</tbody></table></div>';
+    return html;
+  }
+
+  // ── Gap analysis (insights) ──
+  var insights = (cat.insights&&cat.insights[CUR.id]) || (cat.insights&&Object.values(cat.insights)[0]) || [];
+
+  // ── Category avg mix vs selected brand mix ──
+  function mixCompare(brandMix, catMix) {
+    var keys=Object.keys(catMix);
+    var rows=keys.map(function(k){
+      var bv=brandMix[k]||0, cv=catMix[k]||0, diff=bv-cv;
+      var diffColor=diff>3?'var(--grn)':diff<-3?'var(--red)':'var(--t3)';
+      var diffStr=diff>0?'+'+diff+'%':diff+'%';
+      return '<div style="display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--bdr)">'+
+        '<div style="width:8px;height:8px;border-radius:2px;background:'+(medColors[k]||'#4f8ef7')+';flex-shrink:0"></div>'+
+        '<div style="width:58px;font-size:11px;color:var(--t2)">'+k+'</div>'+
+        '<div style="flex:1;height:6px;background:var(--bdr);border-radius:3px;overflow:hidden">'+
+          '<div style="height:100%;width:'+bv+'%;background:'+(medColors[k]||'#4f8ef7')+';border-radius:3px"></div>'+
+        '</div>'+
+        '<div style="width:28px;font-size:11px;font-weight:700;text-align:right;color:var(--t2)">'+bv+'%</div>'+
+        '<div style="width:38px;font-size:10px;font-weight:700;color:'+diffColor+';text-align:right">'+diffStr+'</div>'+
+      '</div>';
+    }).join('');
+    return rows;
+  }
+
+  // ── Build HTML ──
+  var selectedMix = cat.mix[CUR.id] || d.mediaMix;
+  var trendLegend = brands.slice(0,5).map(function(b,i){
+    var isSel=b===CUR.id;
+    return '<div class="tl-item">'+
+      '<div class="tl-line" style="background:'+brandColors[i]+';opacity:'+(isSel?1:0.6)+';height:'+(isSel?4:2)+'px"></div>'+
+      '<span style="font-weight:'+(isSel?700:400)+';color:'+(isSel?'var(--amb)':'var(--t2)')+'">'+
+      (cat.names[b]||b)+(isSel?' (you)':'')+'</span></div>';
+  }).join('');
+
+  document.getElementById('p-ci').innerHTML =
+
+  // ── ROW 1: Spend ranking + SOV rings ──
+  '<div class="g2" style="margin-bottom:14px">'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Category Ad Spend Ranking</div><div class="badge b-a">'+CUR.s+' · Total ₹'+
+        (totalCatSpend>999?(totalCatSpend/1000).toFixed(1)+'K':totalCatSpend)+' Cr</div></div>'+
+      brands.map(function(b,i){
+        var sp=cat.spend[b]||0;
+        var pct=Math.round((sp/maxSpend)*100);
+        var isSel=b===CUR.id;
+        var bmix=cat.mix[b]||{TV:40,Digital:25,OTT:10,Print:10,OOH:10,Radio:4,Cinema:1};
+        var miniSegs=Object.entries(bmix).map(function(e){
+          return '<div class="ci-mix-seg" style="flex:'+e[1]+';background:'+(medColors[e[0]]||'#444')+'"></div>';
+        }).join('');
+        return '<div class="ci-brand-row'+(isSel?' is-selected':'')+'">'+
+          '<div class="ci-rank" style="color:'+(isSel?'var(--amb)':'var(--t3)')+'">'+(i+1)+'</div>'+
+          '<div class="ci-bname" style="color:'+(isSel?'var(--t1)':'var(--t2)')+'">'+
+            (cat.names[b]||b)+(isSel?' ★':'')+'</div>'+
+          '<div class="ci-bar-wrap">'+
+            '<div class="ci-bar-fill" style="width:'+pct+'%;background:'+(isSel?'var(--amb)':brandColors[i]||'var(--bdr2)')+'"></div>'+
+          '</div>'+
+          '<div class="ci-mix-mini">'+miniSegs+'</div>'+
+          '<div class="ci-spend" style="color:'+(isSel?'var(--amb)':'var(--t2)')+'">'+
+            (sp>999?'₹'+(sp/1000).toFixed(1)+'K':'₹'+sp)+' Cr</div>'+
+          '<div class="ci-sov">'+Math.round((sp/totalCatSpend)*100)+'%</div>'+
+        '</div>';
+      }).join('')+
+      '<div style="display:flex;justify-content:space-between;font-size:9px;color:var(--t3);margin-top:7px;padding:0 6px">'+
+        '<span>Rank</span><span>Brand</span><span style="flex:1;text-align:center">Spend Bar</span>'+
+        '<span>Mix</span><span>Total Spend</span><span>SOV</span></div>'+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Share of Voice — Category</div><div class="badge b-b">SOV %</div></div>'+
+      '<div class="sov-wrap">'+
+        brands.slice(0,6).map(function(b,i){
+          var sp=cat.spend[b]||0;
+          var sov=Math.round((sp/totalCatSpend)*100);
+          var isSel=b===CUR.id;
+          return sovRing(sov, isSel?'var(--amb)':brandColors[i], (cat.names[b]||b).split(' ')[0]);
+        }).join('')+
+      '</div>'+
+      '<div class="div"></div>'+
+      '<div class="ch" style="margin-bottom:7px"><div class="ct">Mix Legend</div></div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:8px">'+
+        Object.keys(medColors).map(function(k){
+          return '<div style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t2)">'+
+            '<div style="width:8px;height:8px;border-radius:2px;background:'+medColors[k]+'"></div>'+k+'</div>';
+        }).join('')+
+      '</div>'+
+    '</div>'+
+  '</div>'+
+
+  // ── ROW 2: Spend trend + Mix comparison ──
+  '<div class="g2" style="margin-bottom:14px">'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Category Spend Trend (12M)</div><div class="badge b-b">Multi-Brand</div></div>'+
+      '<div class="trend-legend">'+trendLegend+'</div>'+
+      '<div class="sc" style="height:110px">'+svgMultiLine(cat.spendTrend, brands.slice(0,5), brandColors, 110)+'</div>'+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">'+CUR.n+' vs Category Avg Mix</div><div class="badge b-a">Delta Analysis</div></div>'+
+      '<div style="font-size:10px;color:var(--t3);margin-bottom:8px">Green = over-investing · Red = under-investing vs category avg</div>'+
+      mixCompare(selectedMix, cat.catAvgMix)+
+    '</div>'+
+  '</div>'+
+
+  // ── ROW 3: Channel presence matrix ──
+  '<div class="card" style="margin-bottom:14px">'+
+    '<div class="ch">'+
+      '<div class="ct">Channel & Property Presence Matrix</div>'+
+      '<div style="display:flex;gap:6px">'+
+        '<div style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t2)">'+
+          '<div class="cm-dot cm-3" style="width:20px;height:14px;font-size:8px">High</div>'+
+          '<div class="cm-dot cm-2" style="width:20px;height:14px;font-size:8px">Med</div>'+
+          '<div class="cm-dot cm-1" style="width:20px;height:14px;font-size:8px">Low</div>'+
+          '<div class="cm-dot cm-0" style="width:20px;height:14px;font-size:8px">—</div>'+
+          '<span style="margin-left:6px;color:var(--amb)">★ = Selected</span>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    buildMatrix(cat.channels, brands, cat.names, CUR.id)+
+  '</div>'+
+
+  // ── ROW 4: Gap analysis ──
+  '<div class="g2">'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Sales Intelligence — Gap & Opportunity Analysis</div><div class="badge b-a">Actionable Insights</div></div>'+
+      insights.map(function(ins){
+        return '<div class="gap-row">'+
+          '<div class="gap-ico">'+ins.ico+'</div>'+
+          '<div class="gap-info">'+
+            '<div class="gap-title">'+ins.title+'</div>'+
+            '<div class="gap-desc">'+ins.desc+'</div>'+
+          '</div>'+
+          '<div class="gap-type badge '+ins.tc+'" style="padding:3px 8px">'+
+            (ins.type==='gap'?'GAP':ins.type==='opp'?'OPPORTUNITY':ins.type==='strength'?'STRENGTH':'INSIGHT')+'</div>'+
+        '</div>';
+      }).join('')+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="ch"><div class="ct">Competitive Pitch Angles</div><div class="badge b-p">For Your Sales Team</div></div>'+
+      '<p style="font-size:11px;color:var(--t3);margin-bottom:11px">Based on competitive gaps above, here are the strongest inventory pitches for this advertiser:</p>'+
+      // Derive pitch angles from insights
+      insights.map(function(ins,i){
+        var pitchMap={gap:'Pitch the gap — show proof of competitor presence and frame your inventory as the equalizer.',
+                      opp:'Frame as white space — they are not here yet, but the audience fit is clear.',
+                      strength:'Upsell from strength — they already buy this medium; pitch a larger package or premium format.',
+                      insight:'Use as conversation starter to open a broader media planning discussion.'};
+        var pitchColor=ins.type==='gap'?'var(--red)':ins.type==='opp'?'var(--acc)':ins.type==='strength'?'var(--grn)':'var(--pur)';
+        return '<div style="padding:10px;background:var(--bg);border:1px solid var(--bdr);border-left:3px solid '+pitchColor+';border-radius:0 7px 7px 0;margin-bottom:7px">'+
+          '<div style="font-size:11px;font-weight:700;color:var(--t1);margin-bottom:3px">'+ins.ico+' '+ins.title+'</div>'+
+          '<div style="font-size:11px;color:var(--t3);line-height:1.5">'+pitchMap[ins.type||'insight']+'</div>'+
+        '</div>';
+      }).join('')+
+    '</div>'+
+  '</div>';
+}
+
+// ═══════════════════════════════════════════
+// EVENTS
+// ═══════════════════════════════════════════
+document.getElementById('srch').addEventListener('input',function(e){
+  var s=document.querySelector('.sfc.on');
+  renderList(s?s.dataset.s:'all',e.target.value);
+});
+document.getElementById('sfilter').addEventListener('click',function(e){
+  var chip=e.target.closest('.sfc');
+  if(!chip) return;
+  document.querySelectorAll('.sfc').forEach(function(c){c.classList.remove('on');});
+  chip.classList.add('on');
+  renderList(chip.dataset.s,document.getElementById('srch').value);
+});
+document.getElementById('tabs').addEventListener('click',function(e){
+  var btn=e.target.closest('.tb');
+  if(btn) goTab(btn.dataset.t);
+});
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+renderList('all','');
+pickBrand('HUL');
+</script>
+</body>
+</html>
